@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasil 26 x 25 Argentina</title>
+<meta name="description" content="O Brasil passou a Argentina em títulos da Libertadores: 26 x 25. As artes do Canedo com os números da virada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sports graphics desk, confident and clean, numbers first
+   IDEA: a scoreboard that turned after 62 years, then the evidence wall
+   PICTURE: the giant 26 x 25 scoreboard with flags, then the charts themselves
+   COLOUR and TYPE: white, black, grey; Canedo purple #400078 as accent, green #00AB48 for Brasil; Poppins
+   LAYOUT: scoreboard band, then sections of chart cards, two columns on desktop, one on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--ink2:light-dark(#5c5c5c,#b5b5b5);--line:light-dark(#e3e3e3,#2c2c2c);--card:light-dark(#f5f5f5,#1c1c1c);--roxo:light-dark(#400078,#b98cff);--verde:#00AB48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{border-bottom:1px solid var(--line)}
+.topo{display:flex;align-items:center;gap:12px;color:var(--ink2);font-size:14px}
+.topo img{height:28px;width:auto}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:22px 0 10px;text-wrap:balance;font-weight:700}
+.lead{font-size:17px;color:var(--ink2);max-width:62ch;margin:0}
+.placar{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,40px);margin:clamp(24px,4vw,48px) 0 8px}
+.lado{display:flex;align-items:center;gap:clamp(10px,2vw,24px)}
+.lado.ar{justify-content:flex-end;flex-direction:row-reverse}
+.lado.br{justify-content:flex-start}
+.num{font-size:clamp(84px,16vw,200px);font-weight:700;line-height:.9;letter-spacing:-.03em}
+.br .num{color:var(--verde)}
+.pais{font-weight:700;font-size:clamp(16px,2vw,22px)}
+.pais small{display:block;font-weight:400;color:var(--ink2);font-size:14px}
+.x{font-size:clamp(28px,4vw,48px);color:var(--ink2);font-weight:500}
+.flag{width:clamp(44px,6vw,72px);height:auto;border:1px solid var(--line);flex:none}
+.fatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:clamp(24px,3vw,36px)}
+.fato{background:var(--card);border-radius:14px;padding:16px 18px}
+.fato b{display:block;font-size:30px;line-height:1.1;color:var(--roxo)}
+.fato span{font-size:14px;color:var(--ink2)}
+nav.scroll{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:10px 16px;border-radius:999px;background:var(--card);min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:var(--roxo);color:#fff;outline:none}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px}
+.sec p.sub{color:var(--ink2);margin:0 0 24px;max-width:70ch}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+@media(max-width:820px){.grade{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+figure button{all:unset;cursor:zoom-in;display:block;background:#fff}
+figure button:focus-visible{outline:3px solid var(--roxo);outline-offset:-3px}
+figure img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+figcaption{padding:14px 18px 18px;font-size:15px}
+figcaption b{display:block;font-size:16px;margin-bottom:2px}
+figcaption span{color:var(--ink2)}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1440px);width:100%}
+dialog::backdrop{background:rgba(0,0,0,.82)}
+dialog img{width:100%;height:auto;display:block;border-radius:10px;background:#fff}
+.fechar{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;border-radius:999px;border:0;background:#141414;color:#fff;font:600 15px Poppins,sans-serif;cursor:pointer;padding:0 16px}
+footer{border-top:1px solid var(--line);color:var(--ink2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer img{height:36px;width:auto}
+footer a{color:var(--roxo)}
+@media(max-width:600px){.lado{flex-direction:column;align-items:center;text-align:center}.lado.ar{flex-direction:column}.placar{gap:8px}}
+@media(prefers-reduced-motion:no-preference){figure{transition:transform .2s}figure:hover{transform:translateY(-3px)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="topo"><img src="c.png" alt="Canedo"><span>Canedo · Libertadores 2026</span></div>
+    <h1>O Brasil passou a Argentina na Libertadores, 62 anos depois</h1>
+    <p class="lead">Com o 1 x 0 do Palmeiras sobre o Estudiantes, no Centenário, em 28 de novembro de 2026, o Brasil chegou a 26 títulos e ficou sozinho na frente pela primeira vez desde 1964. Os números da virada estão nas artes abaixo.</p>
+    <div class="placar" aria-label="Títulos da Libertadores: Argentina 25, Brasil 26">
+      <div class="lado ar">
+        <svg class="flag" viewBox="0 0 90 60" aria-hidden="true"><rect width="90" height="60" fill="#74ACDF"/><rect y="20" width="90" height="20" fill="#fff"/><circle cx="45" cy="30" r="6" fill="#F6B40E"/></svg>
+        <div class="num">25</div>
+        <div class="pais">Argentina<small>último título em 2018</small></div>
+      </div>
+      <div class="x">x</div>
+      <div class="lado br">
+        <div class="num">26</div>
+        <svg class="flag" viewBox="0 0 90 60" aria-hidden="true"><rect width="90" height="60" fill="#009C3B"/><polygon points="45,6 84,30 45,54 6,30" fill="#FFDF00"/><circle cx="45" cy="30" r="13" fill="#002776"/></svg>
+        <div class="pais">Brasil<small>8 títulos seguidos</small></div>
+      </div>
+    </div>
+    <div class="fatos">
+      <div class="fato"><b>15 x 5</b><span>a maior vantagem argentina, de 1986 a 1991</span></div>
+      <div class="fato"><b>9 x 1</b><span>Brasil x Argentina desde 2017, quando a Libertadores passou a durar o ano todo</span></div>
+      <div class="fato"><b>5 x 0</b><span>finais entre os dois países desde 2012</span></div>
+      <div class="fato"><b>23 x 8</b><span>mata-matas entre os dois países desde a final de 2019</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Seções">
+  <a href="#placar">O placar</a>
+  <a href="#virada">A virada</a>
+  <a href="#duelos">Frente a frente</a>
+  <a href="#paises">Os outros países</a>
+  <a href="#final">A final de 2026</a>
+</nav>
+
+<main id="galeria"></main>
+
+<dialog id="zoom" aria-label="Arte ampliada">
+  <button class="fechar" id="fechar" type="button">Fechar</button>
+  <img id="zoomimg" alt="">
+</dialog>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Artes e levantamento: <a href="https://x.com/vcanedo">@vcanedo</a>. Fontes em cada arte (Conmebol, Placar, RSSSF, Estádio Centenário). Dados até 28/11/2026.</span>
+    <img src="c.png" alt="Canedo">
+  </div>
+</footer>
+
+<script>
+{
+  const secoes = [
+    {id: "placar", t: "O placar", s: "Do 2 x 0 do Santos de Pelé ao 26 x 25 de 2026.", artes: [
+      ["01_linha_do_tempo_br_ar", "62 anos depois", "Títulos acumulados por país. A Argentina ficou na frente sozinha por 58 edições seguidas."],
+      ["03_janela_de_10", "Nem a Argentina dominou assim", "9 títulos em 10 edições, com 5 clubes diferentes. O auge argentino foi 8 em 10, com 3."]
+    ]},
+    {id: "virada", t: "Por que virou", s: "A diferença não nasceu em 1992: entre 2000 e 2016, a Argentina ainda ganhava mais.", artes: [
+      ["02_titulos_por_era", "A virada foi em 2017", "Com a Libertadores de 11 meses e janela no meio, o elenco mais fundo passou a pesar. E ele é brasileiro."],
+      ["04_quem_decide_melhor", "O argentino decidia melhor. Decidia.", "A vantagem argentina em finais é da era em que o campeão entrava direto na semifinal."]
+    ]},
+    {id: "duelos", t: "Frente a frente", s: "Brasil contra Argentina, só nos jogos que eliminam.", artes: [
+      ["05_finais_br_x_ar", "Desde 2012, 5 x 0 para o Brasil", "Todas as 17 finais entre os dois países. O último argentino a vencer um brasileiro numa final foi o Estudiantes, em 2009."],
+      ["13_mata_matas_br_x_ar", "Nos mata-matas, de 11 atrás a 6 na frente", "Em 2020, a Argentina vencia o histórico de mata-matas por 38 x 27. Hoje o Brasil lidera por 49 x 43, conferido edição por edição."],
+      ["14_mata_matas_desde_2020", "Depois da pior fase, 22 x 5 para o Brasil", "Todos os mata-matas entre os dois países das semifinais de 2020 à final de 2026."],
+      ["15_finais_desde_2009", "Desde 2009, 8 finais, 8 títulos", "Contra estrangeiros, o último brasileiro a perder uma final foi o Cruzeiro, para o Estudiantes, em 2009."]
+    ]},
+    {id: "paises", t: "Os outros países", s: "Sequências e secas de cada país campeão.", artes: [
+      ["09_sequencias_por_pais", "8 seguidas: o dobro do recorde argentino", "Nenhum outro país passou de 4 títulos seguidos."],
+      ["08_secas_por_pais", "8 edições sem título: recorde da Argentina", "A seca anterior mais longa da Argentina tinha sido de 7 edições, de 1987 a 1993."]
+    ]},
+    {id: "final", t: "A final de 2026", s: "Palmeiras, Flamengo e Abel Ferreira no centro da hegemonia.", artes: [
+      ["10_flamengo_palmeiras", "Dos 8 títulos, 6 são de Flamengo e Palmeiras", "Nas finais desde 2019, os dois só perderam um para o outro."],
+      ["06_1968_x_2026", "Mesmo estádio, 58 anos depois", "Em 1968, o Estudiantes venceu o Palmeiras no desempate do Centenário. Em 2026, deu Palmeiras."],
+      ["11_abel_campanhas", "Abel: 3 títulos, 4 finais e 6 semis em 7 anos", "Com o tri, ele iguala Osvaldo Zubeldía. Só Carlos Bianchi tem mais (4)."],
+      ["12_palmeiras_recordes", "O Palmeiras lidera 5 de 6 rankings", "Entre os brasileiros, só divide a liderança em títulos, com o Flamengo."]
+    ]}
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("galeria").innerHTML = secoes.map(sec => `
+    <section class="band sec" id="${sec.id}"><div class="wrap">
+      <h2>${esc(sec.t)}</h2><p class="sub">${esc(sec.s)}</p>
+      <div class="grade">${sec.artes.map(([f, t, d]) => `
+        <figure>
+          <button type="button" data-src="artes/${f}.png" data-alt="${esc(t)}" aria-label="Ampliar: ${esc(t)}">
+            <img src="artes/${f}.png" alt="${esc(t)}" loading="lazy" width="1440" height="1080">
+          </button>
+          <figcaption><b>${esc(t)}</b><span>${esc(d)}</span></figcaption>
+        </figure>`).join("")}
+      </div>
+    </div></section>`).join("");
+
+  const dlg = document.getElementById("zoom"), zi = document.getElementById("zoomimg");
+  document.getElementById("galeria").addEventListener("click", e => {
+    const b = e.target.closest("button[data-src]");
+    if (!b) return;
+    zi.src = b.dataset.src; zi.alt = b.dataset.alt;
+    try { dlg.showModal(); } catch (err) { window.location.href = b.dataset.src; }
+  });
+  document.getElementById("fechar").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+}
+</script>
+</body>
+</html>
