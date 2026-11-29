@@ -175,6 +175,8 @@ def faixa(fig, y, anos, pais, rot, periodo):
         cor_t = "white" if ok else TEXTO_2
         texto(fig, x + bw / 2, y + 25, str(a), 24, peso="bold", cor=cor_t, ha="center", va="center_baseline")
         imagem(fig, clube, x + bw / 2, y + 92, 56, maxw=56, alpha=1 if ok else 0.35)
+        if ok and a <= 1987 and a >= 1962 and CLUBE_DE[a] == CLUBE_DE[a - 1]:
+            pill(fig, x + bw / 2, y + 144, "direto na semi", AZUL_AR, px=13, w=bw - 4)
     texto(fig, W - M, y - 40, f"{total} de 10", 40, peso="bold", cor=COR[pais], ha="right", va="center_baseline")
     return total
 
@@ -183,14 +185,14 @@ def a03():
     fig = novo()
     moldura(fig, [("Nem a Argentina dominou ", TEXTO), ("assim", ROXO)],
             "Melhor sequência de 10 edições da Libertadores de cada país",
-            notas=["A Argentina também fez 8 em 10 de 1966 a 1975 e de 1969 a 1978. Até 1987, o campeão entrava",
-                   "direto na semifinal seguinte; clubes brasileiros não disputaram 1966, 1969 e 1970."],
+            notas=["Direto na semi: defendia o título e entrou na semifinal (regra de 1962 a 1987). A Argentina também",
+                   "fez 8 em 10 de 1966 a 1975 e de 1969 a 1978. Brasileiros não disputaram 1966, 1969 e 1970."],
             fonte=FONTE)
-    faixa(fig, 340, list(range(2017, 2027)), "BRA", "Brasil", "2017 a 2026")
-    faixa(fig, 580, list(range(1967, 1977)), "ARG", "Argentina", "1967 a 1976")
-    caixa(fig, M, 740, W - M, 870, cor="white", borda=ROXO, lw=2.5)
-    texto(fig, M + 36, 788, "Os 9 títulos brasileiros vieram de 5 clubes diferentes.", 28, peso="bold", va="center_baseline")
-    texto(fig, M + 36, 832, "Os 8 argentinos de 1967 a 1976, de 3: Racing, Estudiantes e Independiente.", 24, cor=TEXTO_2, va="center_baseline")
+    faixa(fig, 320, list(range(2017, 2027)), "BRA", "Brasil", "2017 a 2026")
+    faixa(fig, 540, list(range(1967, 1977)), "ARG", "Argentina", "1967 a 1976")
+    caixa(fig, M, 760, W - M, 880, cor="white", borda=ROXO, lw=2.5)
+    texto(fig, M + 36, 802, "Os 9 títulos brasileiros vieram de 5 clubes, todos jogando a fase de grupos.", 26, peso="bold", va="center_baseline")
+    texto(fig, M + 36, 844, "Os 8 argentinos, de 3 clubes; em 5 deles, o campeão entrou direto na semifinal.", 23, cor=TEXTO_2, va="center_baseline")
     return salvar(fig, "03_janela_de_10.png")
 
 
@@ -382,16 +384,15 @@ def a09():
     y = 280
     for p, faixas, per in seq[:3]:
         n = len(faixas[0])
-        bandeira(fig, p, M + 24, y + 30, h=30)
-        texto(fig, M + 62, y + 30, PAISES[p], 30, peso="bold", va="center_baseline")
-        texto(fig, M + 62, y + 70, per, 20, cor=TEXTO_2, va="center_baseline")
+        bandeira(fig, p, M + 24, y + 48, h=30)
+        texto(fig, M + 62, y + 48, PAISES[p], 30, peso="bold", va="center_baseline")
         for r, anos in enumerate(faixas):
             yy = y + r * 100
+            texto(fig, 488, yy + 48, f"{anos[0]}–{str(anos[-1])[2:]}", 20, peso="bold", cor=COR[p], ha="right", va="center_baseline")
             for j, a in enumerate(anos):
                 x = 500 + j * (sq + gap)
                 caixa(fig, x, yy + 6, x + sq, yy + 90, cor="white", borda=COR[p], lw=3, raio=10, z=2)
-                imagem(fig, CLUBE_DE[a], x + sq / 2, yy + 40, 50, maxw=54)
-                texto(fig, x + sq / 2, yy + 80, str(a), 13, peso="bold", cor=COR[p], ha="center", va="center_baseline")
+                imagem(fig, CLUBE_DE[a], x + sq / 2, yy + 48, 58, maxw=60)
         texto(fig, 500 + n * (sq + gap) + 10, y + 50, str(n), 60, peso="bold", cor=COR[p], va="center_baseline")
         y += 100 * len(faixas) + 24
     y = 870
@@ -1127,10 +1128,11 @@ def a25():
 
 
 # ------------------------------------------------------------------ 26 a 29: "não é o Brasil, é Flamengo e Palmeiras"
-SEMIS = {2019: ["Flamengo", "Grêmio", "River", "Boca"], 2020: ["Palmeiras", "Santos", "River", "Boca"],
-         2021: ["Palmeiras", "Flamengo", "Atlético-MG", "Barcelona"], 2022: ["Flamengo", "Palmeiras", "Athletico", "Vélez"],
-         2023: ["Palmeiras", "Fluminense", "Internacional", "Boca"], 2024: ["Botafogo", "Atlético-MG", "River", "Peñarol"],
-         2025: ["Flamengo", "Palmeiras", "Racing", "LDU"], 2026: ["Palmeiras", "Flamengo", "Fluminense", "Estudiantes"]}
+SEMIS = {  # campeão, vice, eliminado pelo campeão, eliminado pelo vice
+    2019: ["Flamengo", "River", "Grêmio", "Boca"], 2020: ["Palmeiras", "Santos", "River", "Boca"],
+    2021: ["Palmeiras", "Flamengo", "Atlético-MG", "Barcelona"], 2022: ["Flamengo", "Athletico", "Vélez", "Palmeiras"],
+    2023: ["Fluminense", "Boca", "Internacional", "Palmeiras"], 2024: ["Botafogo", "Atlético-MG", "Peñarol", "River"],
+    2025: ["Flamengo", "Palmeiras", "Racing", "LDU"], 2026: ["Palmeiras", "Estudiantes", "Fluminense", "Flamengo"]}
 PAIS_CL = {"River": "ARG", "Boca": "ARG", "Vélez": "ARG", "Racing": "ARG", "Estudiantes": "ARG", "Barcelona": "ECU", "LDU": "ECU", "Peñarol": "URU"}
 FPS = {"Flamengo", "Palmeiras"}
 GRUPO_COR = {"FP": ("#EDE3F6", ROXO), "BR": ("#E3F5E9", VERDE_ESCURO), "ARG": ("#E3EEF9", AZUL_AR), "OUT": (FUNDO_SUTIL, "#8A8A8A")}
@@ -1145,19 +1147,23 @@ def a26():
     moldura(fig, [("Semifinais desde 2019: ", TEXTO), ("11 de Flamengo e Palmeiras", ROXO)],
             "As 32 vagas nas semifinais da Libertadores de 2019 a 2026",
             notas=["Em setembro de 2025, eram 17 brasileiros em 28 vagas, 9 deles Flamengo e Palmeiras.",
-                   "Contorno: campeão. Os outros 9 brasileiros são de 7 clubes; nenhum foi mais de duas vezes."],
+                   "Os outros 9 brasileiros são de 7 clubes; nenhum foi mais de duas vezes."],
             fonte="Fonte: Conmebol.")
     x0, y0, cw, ch, gx = M + 110, 300, 140, 132, 8
+    xg = M + 150
+    for k, rot in enumerate(("campeão", "vice", "caiu para\no campeão", "caiu para\no vice")):
+        texto(fig, M, 300 + k * 128 + 58, rot, 17, peso="bold", cor=TEXTO_2, va="center_baseline", linespacing=1.1)
     for j, (a, L) in enumerate(SEMIS.items()):
-        x = M + j * ((W - 2 * M) / 8)
-        bw = (W - 2 * M) / 8 - 10
+        x = xg + j * ((W - M - xg) / 8)
+        bw = (W - M - xg) / 8 - 8
         texto(fig, x + bw / 2, 270, str(a), 24, peso="bold", ha="center", va="center_baseline")
         camp = CLUBE_DE[a]
         for k, c in enumerate(L):
             y = 300 + k * 128
             fundo, cor = GRUPO_COR[grupo(c)]
-            caixa(fig, x, y, x + bw, y + 116, cor=fundo, raio=10, z=1,
-                  borda=TEXTO if c == camp else None, lw=3 if c == camp else 0)
+            fp_ = c in FPS
+            caixa(fig, x, y, x + bw, y + 116, cor="#DCC9EE" if fp_ else fundo, raio=10, z=1,
+                  borda=ROXO if fp_ else None, lw=3 if fp_ else 0)
             imagem(fig, c, x + bw / 2, y + 50, 58, maxw=62)
             texto(fig, x + bw / 2, y + 98, c, 14, peso="bold", cor=cor, ha="center", va="center_baseline")
     tot = [("FP", "Flamengo e Palmeiras", 11), ("BR", "outros brasileiros", 9), ("ARG", "argentinos", 9), ("OUT", "outros", 3)]
@@ -1256,30 +1262,35 @@ def a29():
 def a30():
     fig = novo()
     moldura(fig, [("O domínio não vem de 2010. ", TEXTO), ("Começou em 2019", ROXO)],
-            "Clubes brasileiros na Libertadores: 2010 a 2018 x 2019 a 2026",
-            notas=["Títulos 2010–18: Inter, Santos, Corinthians, Atlético-MG e Grêmio. 2019–26: Fla, Pal, Flu e Botafogo.",
-                   "Mata-matas: classificações x eliminações contra argentinos. Coluna da direita: só Fla e Pal."],
+            "O Brasil inteiro antes e depois de 2019, e só Fla e Pal depois",
+            notas=["Só Fla e Pal, de 2019 a 2026, superam o Brasil inteiro de 2010 a 2018 nos quatro números.",
+                   "Mata-matas: classificações sobre o total de confrontos contra argentinos."],
             fonte="Fonte: Conmebol; Wikipedia e RSSSF, edição por edição.")
-    linhas = [("Títulos", ("5 de 9", 5 / 9), ("8 de 8", 1.0), "0", "6"),
-              ("Vagas em final", ("5 de 18", 5 / 18), ("13 de 16", 13 / 16), "0", "8"),
-              ("Vagas em semifinal", ("11 de 36", 11 / 36), ("20 de 32", 20 / 32), "1", "11"),
-              ("Mata-matas x argentinos", ("11 x 10", 11 / 21), ("24 x 11", 24 / 35), "0 x 1", "9 x 3")]
-    xa, xb, xf = 520, 930, 1250
-    texto(fig, xa, 268, "2010 a 2018", 24, peso="bold", cor=TEXTO_2, ha="center", va="center_baseline")
-    texto(fig, xb, 268, "2019 a 2026", 24, peso="bold", cor=ROXO, ha="center", va="center_baseline")
-    imagem(fig, "Flamengo", xf - 30, 264, 38, maxw=38); imagem(fig, "Palmeiras", xf + 18, 264, 38, maxw=38)
-    texto(fig, xf, 300, "antes  ›  depois", 15, cor=TEXTO_2, ha="center", va="center_baseline")
-    caixa(fig, xb - 190, 238, xb + 190, 880, cor="#F1EAF7", raio=14, z=0)
-    for k, (rot, (ta, pa), (tb, pb), fa, fb) in enumerate(linhas):
+    linhas = [("Títulos", (5, 9), (8, 8), (6, 8)),
+              ("Vagas em final", (5, 18), (13, 16), (8, 16)),
+              ("Vagas em semifinal", (11, 36), (20, 32), (11, 32)),
+              ("Mata-matas x argentinos", (11, 21), (24, 35), (9, 12))]
+    cols = [(560, "Brasil 2010–18", TEXTO_2, None), (870, "Brasil 2019–26", VERDE_ESCURO, None), (1180, "Fla e Pal 2019–26", ROXO, True)]
+    caixa(fig, 1180 - 150, 236, 1180 + 150, 880, cor="#F1EAF7", raio=14, z=0)
+    for xc, rot, cor, fp in cols:
+        if fp:
+            imagem(fig, "Flamengo", xc - 110, 270, 34, maxw=34); imagem(fig, "Palmeiras", xc - 74, 270, 34, maxw=34)
+            texto(fig, xc - 52, 270, "2019–26", 21, peso="bold", cor=cor, va="center_baseline")
+        else:
+            texto(fig, xc, 270, rot, 21, peso="bold", cor=cor, ha="center", va="center_baseline")
+    for k, (rot, *vals) in enumerate(linhas):
         y = 380 + k * 140
         if k:
-            linha(fig, [M, W - M], [y - 70, y - 70], cor=LINHA, lw=1.5, z=0.5)
-        texto(fig, M, y - 10, rot, 26, peso="bold", va="center_baseline")
-        for xc, t, p_, cor in ((xa, ta, pa, TEXTO_2), (xb, tb, pb, ROXO)):
-            texto(fig, xc, y - 6, t, 44, peso="bold", cor=cor, ha="center", va="center_baseline")
-            caixa(fig, xc - 150, y + 28, xc + 150, y + 40, cor=LINHA, raio=6, z=1)
-            caixa(fig, xc - 150, y + 28, xc - 150 + 300 * p_, y + 40, cor=cor, raio=6, z=2)
-        texto(fig, xf, y - 6, f"{fa}  ›  {fb}", 26, peso="bold", cor=ROXO, ha="center", va="center_baseline")
+            linha(fig, [M, W - M], [y - 72, y - 72], cor=LINHA, lw=1.5, z=0.5)
+        texto(fig, M, y - 4, rot, 25, peso="bold", va="center_baseline")
+        for (xc, _, cor, _), (a, b) in zip(cols, vals):
+            pct = a / b
+            mm = rot.startswith("Mata")
+            t = f"{a} x {b - a}" if mm else f"{a} de {b}"
+            texto(fig, xc, y - 10, f"{round(100 * pct)}%", 44, peso="bold", cor=cor, ha="center", va="center_baseline")
+            texto(fig, xc, y + 26, t, 17, cor=TEXTO_2, ha="center", va="center_baseline")
+            caixa(fig, xc - 120, y + 42, xc + 120, y + 52, cor=LINHA, raio=5, z=1)
+            caixa(fig, xc - 120, y + 42, xc - 120 + 240 * pct, y + 52, cor=cor, raio=5, z=2)
     return salvar(fig, "30_dominio_2010_x_2019.png")
 
 
