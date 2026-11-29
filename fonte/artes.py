@@ -453,12 +453,12 @@ def a11():
 # ------------------------------------------------------------------ 12
 def a12():
     fig = novo()
-    moldura_sem_logo(fig, [("O Palmeiras lidera ", TEXTO), ("5 de 6 rankings", ROXO)],
+    moldura_sem_logo(fig, [("O Palmeiras lidera sozinho ", TEXTO), ("5 de 6 rankings", ROXO)],
             "Palmeiras na história da Libertadores, entre os clubes brasileiros",
-            notas=["Dados até 28/11/2026, incluindo fases preliminares. Em títulos, divide a liderança com o Flamengo."],
-            fonte="Fonte: oGol (bate com Julio Cesar Cardoso, @SheeDJulio) e Conmebol.")
+            notas=["Dados até 28/11/2026, incluindo fases preliminares. Em títulos, lidera empatado com o Flamengo."],
+            fonte="Fonte: oGol (bate com Julio Cesar Cardoso, @SheeDJulio) e Conmebol.", limite=W - 2 * M - 130)
     imagem(fig, "Palmeiras", W - M - 48, M + 56, 96, maxw=96)
-    cards = [("4", "títulos", "1999, 2020, 2021 e 2026", "empata com o Flamengo"),
+    cards = [("4", "títulos", "1999, 2020, 2021 e 2026", "1º, com o Flamengo"),
              ("8", "finais", "4 títulos e 4 vices", "recorde brasileiro"),
              ("26", "participações", "de 1961 a 2026", "1º entre brasileiros"),
              ("153", "vitórias", "37 a mais que o 2º", "1º entre brasileiros"),
@@ -780,18 +780,18 @@ def a18():
 # Fonte: es.wikipedia "Anexo:Clubes brasileños/argentinos en torneos internacionales" (campanhas por edição, 29/11/2026)
 # e en.wikipedia "YYYY Copa Libertadores" (número de participantes). Corrigidos 2 erros da lista argentina (Santos 1984, Grêmio 1998).
 FUNIL = {  # (numerador, denominador) 1988–2016 e 2017–2026
-    "BRA": [((117, 874), (81, 470)), ((105, 845), (70, 450)), ((62, 232), (38, 80)), ((33, 116), (23, 40)), ((21, 58), (14, 20)), ((12, 29), (9, 10))],
-    "ARG": [((113, 874), (65, 470)), ((104, 845), (60, 450)), ((50, 232), (26, 80)), ((27, 116), (14, 40)), ((13, 58), (6, 20)), ((9, 29), (1, 10))],
+    "BRA": [((117, 874), (81, 470)), ((62, 232), (38, 80)), ((33, 116), (23, 40)), ((21, 58), (14, 20)), ((12, 29), (9, 10))],
+    "ARG": [((113, 874), (65, 470)), ((50, 232), (26, 80)), ((27, 116), (14, 40)), ((13, 58), (6, 20)), ((9, 29), (1, 10))],
 }
-ETAPAS = ["Vagas", "Sem vaga de\ncampeão", "Quartas", "Semifinais", "Finais", "Títulos"]
+ETAPAS = ["Vagas", "Quartas", "Semifinais", "Finais", "Títulos"]
 
 
 def a19():
     fig = novo()
     moldura(fig, [("As vagas subiram 4 pontos. ", TEXTO), ("Os títulos, 49", ROXO)],
             "Fatia de Brasil e Argentina em cada etapa da Libertadores, de 1988 a 2016 e de 2017 a 2026",
-            notas=["Sem vaga de campeão: sem a vaga extra do último campeão da Libertadores e, desde 2017, da Sula.",
-                   "Vagas fixas de 2016 para 2017: Brasil de 5 para 7, Argentina de 5 para 6. Quartas: 8 por edição."],
+            notas=["2017: 47 times, ano todo, mexicanos fora. Vagas fixas: Brasil de 5 para 7, Argentina de 5 para 6.",
+                   "Vagas: clubes do país sobre o total de participantes. Quartas: 8 por edição; semis: 4; finais: 2."],
             fonte="Fonte: Wikipedia (campanhas por edição e número de participantes), 29/11/2026.")
     gap = 40; cw = (W - 2 * M - gap) / 2
     for k, p in enumerate(("BRA", "ARG")):
@@ -805,7 +805,7 @@ def a19():
             texto(fig, X(v), 870, f"{v}%", 16, cor=TEXTO_2, ha="center")
         cor = COR[p] if p == "BRA" else "#2F80C9"
         for i, (et, (a, b)) in enumerate(zip(ETAPAS, FUNIL[p])):
-            y = 372 + i * 90
+            y = 385 + i * 105
             texto(fig, x0, y if "\n" not in et else y - 12, et, 24 if "\n" not in et else 19, peso="bold", va="center_baseline", linespacing=1.1)
             va_, vb_ = 100 * a[0] / a[1], 100 * b[0] / b[1]
             linha(fig, [X(va_), X(vb_)], [y - 8, y - 8], cor=CINZA, lw=6, z=2)
@@ -929,7 +929,7 @@ def a23():
     fig = novo()
     moldura(fig, [("Defender o título já custou ", TEXTO), ("só 4 jogos", ROXO)],
             "Jogos do campeão em cada edição da Libertadores, 1960 a 2026",
-            notas=["Barra vazada: campeão que defendia a taça (até 1987 entrava direto na semifinal; até 1999, nas oitavas).",
+            notas=["Até 1987, quem defendia a taça entrava direto na semifinal; até 1999, nas oitavas.",
                    "Linha tracejada: média do período. Inclui preliminares e desempates."],
             fonte="Fonte: oGol, jogos de cada campeão na edição do título; regulamentos: Conmebol.")
     b = fig._base
@@ -964,8 +964,12 @@ def a23():
     # legenda
     lx = M + 10
     for k, p in enumerate(("BRA", "ARG", "URU", "OUT")):
-        caixa(fig, lx + k * 160, 862, lx + k * 160 + 20, 882, cor=COR_PAIS(p), raio=3)
-        texto(fig, lx + k * 160 + 28, 872, NOME.get(p, "outros"), 17, va="center_baseline")
+        caixa(fig, lx + k * 150, 862, lx + k * 150 + 20, 882, cor=COR_PAIS(p), raio=3)
+        texto(fig, lx + k * 150 + 28, 872, NOME.get(p, "outros"), 17, va="center_baseline")
+    lx2 = lx + 4 * 150 + 10
+    for k, p in enumerate(("BRA", "ARG")):
+        b.add_patch(Rectangle((lx2 + k * 28, 862), 20, 20, fc="white", ec=COR[p], lw=2.2, zorder=4))
+    texto(fig, lx2 + 64, 872, "defendia o título (contorno na cor do país)", 17, va="center_baseline")
     return salvar(fig, "23_jogos_do_campeao.png")
 
 
