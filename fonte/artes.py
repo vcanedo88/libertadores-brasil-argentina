@@ -109,6 +109,37 @@ def a01():
 
 
 
+
+def a01b():
+    """Versão limpa da linha do tempo: só as três curvas."""
+    fig = novo()
+    moldura(fig, [("O Brasil passa a Argentina ", TEXTO), ("62 anos depois", ROXO)],
+            "Títulos da Libertadores acumulados por país, 1960 a 2026", fonte=FONTE)
+    b = fig._base
+    x0, x1, y0, y1 = 150, 1090, 280, 850
+    X = lambda a: x0 + (a - 1960) * (x1 - x0) / (2027 - 1960)
+    Y = lambda n: y1 - n * (y1 - y0) / 28
+    for n in range(0, 29, 5):
+        linha(fig, [x0, x1], [Y(n), Y(n)], cor=LINHA, lw=1, z=0.5)
+        texto(fig, x0 - 16, Y(n), str(n), 20, cor=TEXTO_2, ha="right", va="center_baseline")
+    for a in range(1960, 2027, 10):
+        texto(fig, X(a), y1 + 16, str(a), 20, cor=TEXTO_2, ha="center")
+        linha(fig, [X(a), X(a)], [y1, y1 + 8], cor=CINZA, lw=1.5)
+    ac = acumulado()
+    for p, lw in (("URU", 3.5), ("ARG", 5), ("BRA", 6.5)):
+        xs, ys = [X(1960)], [Y(0)]
+        for a, c in ac:
+            xs += [X(a), X(a)]; ys += [ys[-1], Y(c[p])]
+        xs.append(X(2027)); ys.append(ys[-1])
+        b.plot(xs, ys, color=COR[p], lw=lw, zorder=4 if p != "BRA" else 5, solid_joinstyle="miter")
+    b.add_patch(Circle((X(2026.5), Y(26)), 13, fc=VERDE_ESCURO, ec="white", lw=3, zorder=8))
+    for p, n, dy in (("BRA", 26, -24), ("ARG", 25, 22), ("URU", 8, 0)):
+        yc = Y(n) + dy
+        bandeira(fig, p, x1 + 52, yc, h=26)
+        texto(fig, x1 + 86, yc, f"{NOME[p]} ", 22, peso="bold", cor=COR[p], va="center_baseline")
+        texto(fig, W - M, yc, str(n), 30, peso="bold", cor=COR[p], ha="right", va="center_baseline")
+    return salvar(fig, "01b_linha_do_tempo_limpa.png")
+
 def quadrados(fig, x, y, n, cor, lado=30, gap=6, por_linha=5):
     for i in range(n):
         r, c = divmod(i, por_linha)
