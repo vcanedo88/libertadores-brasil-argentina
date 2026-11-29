@@ -114,3 +114,9 @@ Desde 2019, contra argentinos: Flamengo e Palmeiras 40 jogos, 20 V, 15 E, 5 D (6
 - Ranking de títulos acrescentado: o Palmeiras lidera 5 rankings sozinho e divide o de títulos com o Flamengo (4).
 - Mata-matas: o Boca eliminou 18 brasileiros (42% das classificações argentinas; o 2º tem 6). Palmeiras, São Paulo e Atlético-MG eliminaram 6 argentinos cada.
 - Títulos por década, no lugar das eras: anos 1960 AR 5 x 2; 1970 AR 7 x 1; 1980 AR 3 x 2 (Uruguai 4); 1990 BR 6 x 2; 2000 AR 5 x 2; 2010 BR 6 x 3; 2020 BR 7 x 0.
+
+## Correção (29/11, tarde): River Plate do Uruguai
+- Os dois jogos do Palmeiras contra o River Plate (URU) na fase de grupos de 2016 (2 x 2 em Montevidéu e 4 x 0 em São Paulo) tinham entrado como se fossem contra o River argentino. Saíram da base: 364 jogos, Brasil 145, empates 99, Argentina 120 (saldo +25); até 2016, 73 x 76 com 40 empates.
+- Com a correção, a contagem bate exatamente com a da Itatiaia/Apostagolos até 04/11/2023: 314 jogos (124, 82, 108).
+- Jogo a jogo: a Argentina ficou na frente pela última vez em 09/08/2017; Grêmio 1 x 0 Lanús (22/11/2017) empatou o saldo, Lanús 1 x 2 Grêmio (29/11/2017) pôs o Brasil na frente; houve empate de novo em fev/2018 (Racing 4 x 2 Cruzeiro), e Estudiantes 0 x 1 Santos (05/04/2018) abriu a vantagem que não caiu mais. A Argentina nunca mais liderou.
+- A checagem "100% com o oGol" falhou nesse ponto porque o oGol chama os dois clubes de River Plate. Mata-matas não mudam (era fase de grupos).

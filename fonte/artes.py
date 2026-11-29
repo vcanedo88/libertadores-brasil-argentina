@@ -793,7 +793,7 @@ def a17():
     moldura(fig, [("Jogo a jogo, a virada foi ", TEXTO), ("na final de 2017", ROXO)],
             f"Vitórias brasileiras menos argentinas, jogo a jogo, nos {len(JOGOS)} confrontos",
             notas=["Inclui fases preliminares e de grupos. Jogo decidido nos pênaltis conta como empate.",
-                   "A Argentina ficou na frente de 1985 até a final de 2017 (Grêmio 1 x 0 Lanús, em Porto Alegre)."],
+                   "A Argentina ficou na frente de 1985 à final de 2017 e nunca mais liderou (em 2018, só empatou)."],
             fonte=FONTE_JG)
     bx = fig._base
     sal = []; s0 = 0
@@ -826,13 +826,14 @@ def a17():
         t = texto(fig, X(i + 0.5) + dx, Y(sal[i]) + dy, txt, 19, peso="bold", cor=cor, ha=ha, va="center_baseline", linespacing=1.2)
         t.set_bbox(dict(fc="white", ec="none", pad=2)); t.set_zorder(9)
     imin = sal.index(min(sal))
-    i17 = max(k for k, v in enumerate(sal) if v <= 0) + 1   # 1º jogo da liderança definitiva
+    ult_neg = max(k for k, v in enumerate(sal) if v < 0)
+    i17 = next(k for k in range(ult_neg, n) if sal[k] > 0)   # o Brasil passa; a Argentina nunca mais fica na frente
     for i, c in ((imin, AZUL_AR), (i17, VERDE_ESCURO), (n - 1, VERDE_ESCURO)):
         bx.add_patch(Circle((X(i + 0.5), Y(sal[i])), 8, fc="white", ec=c, lw=3, zorder=7))
     jm, jv = JOGOS[imin], JOGOS[i17]
     anota(fig, X(imin + 0.5) + 16, Y(sal[imin]) + 22, str(jm["a"]), AZUL_AR, f"Argentina {-sal[imin]} vitórias à frente",
           (jm["h"], f'{jm["gh"]} x {jm["gv"]}', jm["v"]))
-    anota(fig, X(i17 + 0.5) - 16, Y(sal[i17]) - 78, "nov/2017", VERDE_ESCURO, "final: o Brasil passa e não sai mais",
+    anota(fig, X(i17 + 0.5) - 16, Y(sal[i17]) - 78, "nov/2017", VERDE_ESCURO, "final: o Brasil passa de vez",
           (jv["h"], f'{jv["gh"]} x {jv["gv"]}', jv["v"]), ha="right")
     anota(fig, X(n - 1 + 0.5) - 16, Y(sal[-1]) + 30, "2026", VERDE_ESCURO, f"+{sal[-1]}", ha="right")
     # painel
