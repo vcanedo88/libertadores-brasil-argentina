@@ -429,7 +429,7 @@ function linha(){
   const gap = (a, txt, lado) => { const r = serie[a-1960], xg = X(a), ya = Y(r.ARG), yb = Y(r.BRA);
     return `<line x1="${xg}" x2="${xg}" y1="${ya+4}" y2="${yb-4}" stroke="#141414" stroke-width="1.5"/><line x1="${xg-4}" x2="${xg+4}" y1="${ya+4}" y2="${ya+4}" stroke="#141414" stroke-width="1.5"/><line x1="${xg-4}" x2="${xg+4}" y1="${yb-4}" y2="${yb-4}" stroke="#141414" stroke-width="1.5"/>`
       + `<text x="${xg + (lado ? 7 : -7)}" y="${(ya+yb)/2+4}" text-anchor="${lado ? 'start' : 'end'}" font-size="${mob?11:12}" font-weight="700" fill="#141414">${txt}</text>`; };
-  if (!mob) { s += gap(1989, '10 de vantagem', 1); s += gap(2009, '9 em 2009', 0); }
+  if (!mob) { s += gap(1991, '1991: 10 de vantagem', 1); s += gap(2009, '2009: 9 de vantagem', 0); }
   $('marcos').innerHTML = MARC.map(([a,t],i) => `<li><b>${i+1}</b><strong>${a}</strong> ${t}</li>`).join('');
   const fim = serie[serie.length-1];
   let mx = {d:-99}; serie.forEach(r => { const d = r.ARG - r.BRA; if (d > mx.d) mx = {d, a:r.a, r}; });

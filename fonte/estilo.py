@@ -44,6 +44,7 @@ def segmentos_cabem(fig, x, y, partes, px, limite, peso="normal", va="top"):
             t = texto(fig, xs, y, s, px, peso=peso, cor=cor, va=va); ts.append(t)
             xs += t.get_window_extent(r).width
         if xs - x <= limite or px <= 20:
+            segmentos_cabem.px = px
             return xs
         for t in ts:
             t.remove()
@@ -154,7 +155,8 @@ def moldura(fig, titulo, subtitulo, notas=(), fonte=None, dx=0, limite=None):
     partes = titulo if isinstance(titulo, list) else [(titulo, TEXTO)]
     segmentos_cabem(fig, M + dx, M, partes, 64, limite or (W - 2 * M - dx), peso="bold")
     sub = subtitulo if isinstance(subtitulo, list) else [(subtitulo, TEXTO_2)]
-    segmentos_cabem(fig, M + dx, M + 70 + 24, sub, 34, limite or (W - 2 * M - dx))
+    ytit = M + round(segmentos_cabem.px * 1.08) + 18
+    segmentos_cabem(fig, M + dx, ytit, sub, 34, limite or (W - 2 * M - dx))
     regua = 916
     b.plot([M, W - M], [regua, regua], color=LINHA, lw=2)
     y = regua + 22
