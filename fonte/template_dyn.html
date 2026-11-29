@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasil x Argentina na Libertadores · 1960–2026</title>
+<meta name="description" content="O placar Brasil x Argentina na Libertadores: títulos, finais, os 92 mata-matas e os 366 jogos, de 1960 a 2026. Canal do Canedo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#fff}
+.pagina{--fundo:#FFFFFF;--sutil:#F5F5F5;--linha:#E3E3E3;--cinza:#CFCFCF;--texto:#141414;--texto2:#5C5C5C;--roxo:#400078;--verde:#16DE37;--s1:#F1EBF6;--s2:#D9C8E8;--s3:#B392D1;--s4:#7A47A8;--br:#00A043;--ar:#2F80C9;--br1:#E3F6E9;--ar1:#E4F0FA;
+  --sans:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;position:relative;color:var(--texto);font-family:var(--sans);font-size:15px;line-height:1.45;max-width:1240px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.pagina *{box-sizing:border-box}
+.canto{position:absolute;left:4px;top:4px;width:56px;height:56px;pointer-events:none}
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding-left:22px;padding-right:10px}
+.titulos{flex:1 1 420px;min-width:0}
+h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+h1 em{font-style:normal;color:var(--roxo)}
+.placar-g .flag{display:inline-block;width:1.05em;height:.7em;vertical-align:.02em;border-radius:2px}
+.placar-g .cbr .flag{margin-right:.3em}.placar-g .car .flag{margin-left:.3em}
+h1 .hf .flag{display:inline-block;width:1.05em;height:.7em;margin-right:.28em;vertical-align:.02em;border-radius:2px}
+.credito img.liberta{height:58px;margin-right:8px}
+.kpi .flag,.det .flag{display:inline-block;width:18px;height:12px;vertical-align:-1px;margin-right:4px}
+.sub{margin:6px 0 0;color:var(--texto2);font-size:clamp(14px,1.6vw,18px)}
+.sub a{color:var(--roxo)}
+.credito{display:flex;align-items:center;gap:10px;color:var(--texto2);font-weight:500}
+.credito img{height:40px;width:auto}
+.cred-txt{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.redes{display:flex;gap:10px}
+.redes a{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;color:var(--texto2)}
+.redes a:hover{color:var(--roxo)}
+.redes svg{width:20px;height:20px;fill:currentColor}
+h2{font-size:20px;margin:30px 0 2px;font-weight:700;text-wrap:balance}
+section>h2:first-child{margin-top:20px}
+h2 em{font-style:normal;color:var(--roxo)}
+.h2sub{color:var(--texto2);margin:0 0 12px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0 6px}
+.kpi{border-top:3px solid var(--texto);padding:10px 2px 0;min-width:0}
+.kpi.destaque{border-top-color:var(--roxo)}
+.kpi .rot{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--texto2);margin-bottom:6px}
+.kpi b{display:block;font-size:clamp(22px,2.6vw,32px);line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi .det{color:var(--texto2);font-size:13px;display:block;margin-top:4px}
+.kpi b .kd{font-size:13px;font-weight:600;color:var(--texto2);letter-spacing:0;vertical-align:middle;margin-left:4px}
+.cbr{color:var(--br)}.car{color:var(--ar)}.croxo{color:var(--roxo)}
+.abas{display:flex;gap:0;margin:22px 0 0;border-bottom:2px solid var(--texto);overflow-x:auto;scrollbar-width:none}
+.abas button{font-family:var(--sans);font-size:14px;font-weight:700;padding:8px 14px;color:var(--texto2);background:none;border:1px solid transparent;border-bottom:0;margin-bottom:-2px;cursor:pointer;white-space:nowrap}
+.abas button[aria-selected="true"]{color:#fff;background:var(--texto);border-color:var(--texto)}
+.abas button:hover:not([aria-selected="true"]){color:var(--roxo)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{font-family:var(--sans);font-size:13px;padding:5px 10px;border:1px solid var(--cinza);background:#fff;color:var(--texto);cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:34px}
+.chip[aria-pressed="true"]{background:var(--texto);color:#fff;border-color:var(--texto)}
+.chip img{width:22px;height:22px;object-fit:contain}
+.chip .flag{width:24px;height:16px}
+.esc-grade{display:flex;align-items:flex-start;gap:10px;margin:6px 0}
+.esc-grade .eg-rot{flex:none;width:24px;padding-top:9px}
+.eg-lista{display:flex;flex-wrap:wrap;gap:4px}
+.escb{width:40px;height:40px;border:1px solid transparent;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.escb img,.escb .esc-ph{width:28px;height:28px}
+.escb:hover{border-color:var(--cinza)}
+.escb[aria-pressed="true"]{border-color:var(--roxo);background:var(--s1);box-shadow:inset 0 0 0 1px var(--roxo)}
+.escb.apaga{opacity:.25}
+.comp .escs{display:inline-flex;gap:4px;vertical-align:middle;margin-right:4px}
+.comp .escs img{width:24px;height:24px;object-fit:contain}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 10px}
+.filtros select{font-family:var(--sans);font-size:14px;padding:6px 8px;border:1px solid var(--cinza);background:#fff;min-height:34px;color:var(--texto)}
+.resumo{display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;margin:6px 0 10px;font-size:13.5px;color:var(--texto2)}
+.resumo b{color:var(--texto)}
+.placar-g{font-size:clamp(22px,2.6vw,30px);font-weight:700;color:var(--texto)!important}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{position:sticky;top:0;z-index:1;background:#fff;text-align:left;font-weight:700;color:var(--texto2);padding:8px 6px;border-bottom:2px solid var(--texto);font-size:12px;line-height:1.2;vertical-align:bottom;white-space:nowrap}
+.tbl td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--linha);white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:middle}
+.tbl td.n,.tbl th.n{text-align:right}
+.tbl tr:nth-child(even) td{background:#FAFAFA}
+.tbl td.det{white-space:normal;color:var(--texto2);font-size:13px;min-width:120px}
+.tbl tr.dest td{background:var(--s1)}
+.cl{display:inline-flex;align-items:center;gap:6px}
+.cl.venc{font-weight:700}
+.cl.perd{color:var(--texto2)}
+.esc{width:22px;height:22px;object-fit:contain;flex:none}
+.esc-ph{width:22px;height:22px;border-radius:50%;background:var(--sutil);border:1px solid var(--cinza);display:inline-flex;align-items:center;justify-content:center;font-size:7.5px;font-weight:700;color:var(--texto2);flex:none;letter-spacing:-.02em}
+.flag{width:21px;height:14px;flex:none;border:1px solid #ddd;display:block}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;font-size:12px;font-weight:700;color:#fff}
+.pill.BR{background:var(--br)}.pill.AR{background:var(--ar)}.pill.E{background:#9E9E9E}
+.marcos{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--texto2)}
+.marcos li{display:flex;gap:6px;align-items:center}.marcos b{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#400078;color:#fff;font-size:11px;align-items:center;justify-content:center}
+.funil{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}
+.funil h3{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:18px}.funil h3 .flag{width:27px;height:18px}
+.fr{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--linha)}
+.fr .et b{display:block;font-size:14px}.fr .et small{font-size:11px;color:var(--texto2)}
+.fr .tk{position:relative;height:30px}.fr .tk:before{content:"";position:absolute;left:0;right:0;top:14px;height:1px;background:#E3E3E3}
+.fr .seg{position:absolute;top:12px;height:5px;background:#CFCFCF;border-radius:3px}
+.fr .d{position:absolute;top:7px;width:16px;height:16px;border-radius:50%;margin-left:-8px}.fr .d.a{background:#fff;border:3px solid #8A8A8A;box-sizing:border-box}
+.fr .v{position:absolute;top:5px;font-size:13px;white-space:nowrap}.fr .v.b{font-weight:700}
+@media(max-width:700px){.funil{grid-template-columns:1fr}}
+.lid{display:grid;grid-template-columns:minmax(120px,1fr) minmax(190px,250px) minmax(190px,250px);margin-top:14px}
+.lid>div{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--linha,#E3E3E3);min-height:58px}
+.lid .rot{font-weight:700;font-size:clamp(15px,1.6vw,19px)}
+.lid .c,.lid .h{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}.lid .h{background:#F1EAF7}
+.lid .es{display:flex;justify-content:center;align-items:center;gap:6px}
+.lid .cab{display:flex!important;justify-content:center}
+.lid .c b,.lid .h b{font-size:clamp(20px,2.2vw,26px);text-align:left}.lid .h b{color:var(--roxo)}
+.lid .cab{font-weight:700;font-size:13px;letter-spacing:.06em;color:#5C5C5C;min-height:34px}.lid .h.cab{color:var(--roxo)}
+.lid img.esc{height:36px;width:auto;max-width:38px;object-fit:contain}
+@media(max-width:600px){.lid{grid-template-columns:minmax(0,1fr) 128px 112px}.lid>div{padding:8px 6px;gap:4px}.lid img.esc{height:22px;width:auto;max-width:24px}.lid .c,.lid .h{gap:6px}.lid .es{gap:2px}}
+.plc{text-align:center;font-weight:700;white-space:nowrap}
+.jg-kpi{display:flex;gap:22px;flex-wrap:wrap;align-items:baseline}
+.resumo b.cbr{color:var(--br)}.resumo b.car{color:var(--ar)}
+.jg-kpi b{font-size:clamp(22px,2.6vw,30px)}
+.grafico{width:100%;height:auto;display:block;touch-action:pan-y}
+.grafico text{font-family:var(--sans)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#fff;color:#141414;border:1px solid #141414;box-shadow:0 4px 14px rgba(0,0,0,.15);font-family:"Poppins",system-ui,sans-serif;font-size:12.5px;line-height:1.4;padding:6px 9px;max-width:330px;opacity:0;transition:opacity .1s}
+#tip b{font-weight:700}
+#tip .mk{display:inline-flex;width:16px;height:16px;border-radius:50%;background:#400078;color:#fff;font-size:10px;font-weight:700;align-items:center;justify-content:center}
+.curios{margin-top:10px}
+.blocos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}.blocos>div{background:var(--sutil);padding:10px 12px;font-size:12.5px;color:var(--texto2);line-height:1.35}.blocos b{display:block;color:var(--texto);font-size:13px}.blocos .n{font-size:26px;font-weight:700;color:#400078;line-height:1.1;margin:4px 0 2px}
+@media (max-width:640px){.blocos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.funleg{display:flex;gap:18px;font-size:12.5px;color:var(--texto2);margin:4px 0 6px;align-items:center}.funleg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--texto2);margin-top:8px}
+.leg i{display:inline-block;width:14px;height:4px;margin-right:6px;vertical-align:middle}
+.hb{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;margin:7px 0}
+.hb .rot{display:flex;align-items:center;gap:7px;font-weight:700;font-size:14px;min-width:0}
+.hb .rot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .tr{position:relative;height:26px;background:var(--sutil);overflow:hidden}
+.hb .tr i{position:absolute;left:0;top:0;bottom:0}
+.hb .tr span{position:absolute;left:calc(var(--w) + 8px);top:50%;transform:translateY(-50%);font-weight:700;white-space:nowrap;font-size:14px}
+.hb .tr span small{font-weight:400;color:var(--texto2);font-size:12px;margin-left:6px}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.cards8{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.c8{border-top:3px solid var(--cinza);padding:8px 2px 2px}
+.c8.fp{border-top-color:var(--roxo)}
+.c8 .ano{font-weight:700;font-size:13px;color:var(--texto2)}
+.c8 .camp{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin:4px 0 2px}
+.c8 .camp img,.c8 .camp .esc-ph{width:30px;height:30px}
+.c8 .vice{font-size:12.5px;color:var(--texto2);display:flex;align-items:center;gap:6px}
+.c8 .vice .esc{width:18px;height:18px}
+.comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.comp>div{background:var(--sutil);padding:12px 14px}
+.comp b.big{display:block;font-size:30px;line-height:1.1}
+.comp>div>span{font-size:13.5px;color:var(--texto2)}
+.tec{display:grid;grid-template-columns:210px 60px minmax(0,1fr);gap:14px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--linha)}
+.tec.dest{background:var(--s1)}
+.tec .nm b{display:block;font-size:16px}
+.tec .nm span{font-size:12.5px;color:var(--texto2);display:flex;align-items:center;gap:6px}
+.tec .q{font-size:34px;font-weight:700;text-align:center}
+.tec .tit{display:flex;flex-wrap:wrap;gap:6px}
+.tec .tit span{border:1px solid var(--linha);background:#fff;padding:3px 8px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.tec .tit b{font-size:13px}
+.ab{display:grid;grid-template-columns:52px 104px 18px 32px minmax(0,1fr);gap:10px;align-items:center;padding:8px 4px;border-bottom:1px solid var(--linha);font-size:14px}
+.ab .x{color:var(--texto2);text-align:center;font-size:13px}
+.ab .esc,.ab .esc-ph{width:30px;height:30px}
+.ab .dt{color:var(--texto2)}
+.ab b{font-variant-numeric:tabular-nums}
+.ab .fase{font-size:12px;font-weight:700;padding:2px 8px;text-align:center}
+.f-Campeão{background:var(--roxo);color:#fff}.f-Vice{background:var(--texto);color:#fff}.f-Semifinal{background:var(--s2)}.f-Oitavas{background:var(--sutil);color:var(--texto2)}
+.fonte{color:var(--texto2);font-size:12.5px;margin-top:12px;line-height:1.5}
+#metodo{margin-top:36px;border-top:1px solid var(--linha);padding-top:4px}
+#metodo p{font-size:13.5px;color:var(--texto2);margin:6px 0;max-width:980px}
+#metodo b{color:var(--texto)}
+footer.rodape{margin-top:30px;border-top:1px solid var(--linha);padding-top:12px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--texto2);font-size:12px}
+footer.rodape p{margin:0;max-width:900px}
+button:focus-visible,select:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.duas{grid-template-columns:minmax(0,1fr)}.cards8{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ab{grid-template-columns:44px 92px 14px 28px minmax(0,1fr);gap:6px;font-size:13px}#clubesBar .hb .tr span small{display:none}.tbl{font-size:12.5px}.tbl .mob{display:none}.hb{grid-template-columns:112px minmax(0,1fr)}.tec{grid-template-columns:minmax(0,1fr) 46px}.tec .tit{grid-column:1/-1}.comp{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="pagina">
+<svg class="canto" viewBox="0 0 56 56" aria-hidden="true"><path d="M2 2H44M2 2V44" stroke="#E3E3E3" stroke-width="2" fill="none"/><path d="M30 2A28 28 0 0 1 2 30" stroke="#16DE37" stroke-width="3" fill="none"/></svg>
+<header class="topo">
+  <div class="titulos">
+    <h1><span class="hf" data-flag="BRA"></span>Brasil x <span class="hf" data-flag="ARG"></span>Argentina na <em>Libertadores</em></h1>
+    <p class="sub">Títulos, finais, os 92 mata-matas e os 366 jogos, de 1960 a 2026 · atualizado em 28/11/2026 · <a href="#metodo">como foi feito</a></p>
+  </div>
+  <div class="credito"><img id="liberta" class="liberta" alt="Copa Libertadores" hidden><div class="cred-txt"><span>@vcanedo</span><nav class="redes" aria-label="Redes sociais">
+    <a href="https://youtube.com/@vcanedo" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+    <a href="https://www.instagram.com/vcanedo/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.13 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.13.67.66 1.34 1.08 2.13 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.13-1.38 5.9 5.9 0 0 0 1.38-2.13c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.13A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg></a>
+    <a href="https://www.tiktok.com/@vcanedo88" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+    <a href="https://x.com/vcanedo" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+  </nav></div><img id="marca" alt="Canedo"></div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<nav class="abas" role="tablist" id="abas">
+  <button role="tab" data-t="placar" aria-selected="true">Placar</button>
+  <button role="tab" data-t="finais">Finais</button>
+  <button role="tab" data-t="matas">Mata-matas</button>
+  <button role="tab" data-t="jogos">Todos os jogos</button>
+  <button role="tab" data-t="paises">Secas e sequências</button>
+  <button role="tab" data-t="clubes">Clubes e técnicos</button>
+  <button role="tab" data-t="brasileiros">Ranking brasileiro</button>
+</nav>
+
+<!-- PLACAR -->
+<section id="placar">
+  <h2>O Brasil passa a Argentina <em>62 anos depois</em></h2>
+  <p class="h2sub">Títulos acumulados por país, edição por edição. Passe o cursor ou o dedo no gráfico para ver cada final.</p>
+  <div id="linha"></div>
+  <div class="leg"><span><i style="background:var(--br)"></i>Brasil</span><span><i style="background:var(--ar)"></i>Argentina</span><span><i style="background:#0E2F66"></i>Uruguai</span></div>
+  <div class="resumo curios" id="curios"></div>
+  <ol class="marcos" id="marcos"></ol>
+  <h2>Títulos por década</h2>
+  <p class="h2sub">Escolha a década. A virada não foi nos anos 1990: nos anos 2000, a Argentina voltou a ganhar mais.</p>
+  <div class="chips" id="eraChips"></div>
+  <div class="duas" style="margin-top:12px">
+    <div id="eraBarras"></div>
+    <div id="eraTexto" class="resumo" style="display:block;margin:0"></div>
+  </div>
+  <h2 style="margin-top:44px">Mais vagas explicam? <em>Só um pedaço</em></h2>
+  <p class="h2sub">Fatia de cada país em cada etapa da Libertadores, antes e depois da mudança de 2017 (47 times, torneio o ano todo, mexicanos fora). As vagas do Brasil subiram 4 pontos; os títulos, 49. Parte das vagas vem dos próprios títulos (o campeão leva uma vaga a mais para o país): sem elas, o Brasil foi de 12% para 16%, e a Argentina, de 12% para 13%. A Argentina chega mais às quartas e às finais do que antes, e perde as finais.</p>
+  <div class="funleg"><span><i style="background:#fff;border:2.5px solid #8A8A8A"></i>até 2016 (desde 1988)</span><span><i style="background:#141414"></i>a partir de 2017</span></div>
+  <div class="funil" id="funil"></div>
+  <p class="fonte">Vagas: clubes do país sobre o total de participantes de cada edição. Vagas sem as do campeão: tira a vaga extra do campeão da Libertadores do ano anterior e, desde 2017, a do campeão da Sul-Americana (Brasil 12 e Argentina 9 até 2016; Brasil 11 e Argentina 5 a partir de 2017). Na regra da Conmebol, de 2016 para 2017 o Brasil passou de 5 para 7 vagas fixas, e a Argentina, de 5 para 6. Quartas: 8 por edição; semifinais: 4; finais: 2. Fonte: Wikipedia (campanhas por edição e número de participantes), conferida em 29/11/2026.</p>
+</section>
+
+<!-- FINAIS -->
+<section id="finais" class="hide">
+  <h2>Todas as finais, de 1960 a 2026</h2>
+  <p class="h2sub">Escolha um recorte. Finais com brasileiro contra estrangeiro desde 2009: 8 finais, 8 títulos.</p>
+  <div class="filtros"><div class="chips" id="finChips"></div>
+    <select id="finEra" aria-label="Período"></select></div>
+  <div class="resumo" id="finResumo"></div>
+  <div class="scroll"><table class="tbl" id="tFin"><thead><tr><th class="n">Ano</th><th>Campeão</th><th>Vice</th></tr></thead><tbody></tbody></table></div>
+  <p class="fonte">Uma linha por edição; a final de 1960 a 2007 era em ida e volta (com desempate até 1987), e desde 2019 é em jogo único. Fonte: Conmebol e RSSSF.</p>
+</section>
+
+<!-- MATA-MATAS -->
+<section id="matas" class="hide">
+  <h2>Nos mata-matas, de <em>11 atrás a 6 na frente</em></h2>
+  <p class="h2sub">Saldo acumulado dos confrontos eliminatórios entre brasileiros e argentinos: classificações brasileiras menos argentinas. Os filtros mudam o gráfico, o placar e a lista.</p>
+  <div class="filtros">
+    <div class="chips" id="mmChips"></div>
+    <select id="mmEra" aria-label="Período"></select>
+    <select id="mmFase" aria-label="Fase"></select>
+  </div>
+  <div id="mmEscBr"></div>
+  <div id="mmEscAr"></div>
+  <div class="resumo" id="mmResumo"></div>
+  <div id="saldo"></div>
+  <div class="comp" id="mmComp"></div>
+  <div class="scroll" style="margin-top:18px;max-height:620px;overflow-y:auto"><table class="tbl" id="tMM"><thead><tr><th class="n">Ano</th><th>Fase</th><th>Brasileiro</th><th>Argentino</th><th>Passou</th><th class="mob">Detalhe</th></tr></thead><tbody></tbody></table></div>
+  <p class="fonte">Critério: confrontos eliminatórios diretos (ida e volta, jogo único, desempate ou chave de 2 times), com fases preliminares, repescagem e finais. Ficam de fora as fases de grupos, inclusive as semifinais em grupo de três times de 1966 a 1987. Contagem conferida edição por edição na Wikipedia e na RSSSF; bate com a da revista Placar (44 x 41 até setembro de 2025) somada aos confrontos seguintes.</p>
+</section>
+
+<!-- TODOS OS JOGOS -->
+<section id="jogos" class="hide">
+  <h2>Todos os jogos Brasil x Argentina, <em>de 1960 a 2026</em></h2>
+  <p class="h2sub">Cada partida entre clubes brasileiros e argentinos na Libertadores, da fase de grupos à final. O gráfico mostra o saldo acumulado de vitórias (brasileiras menos argentinas). Os filtros mudam tudo.</p>
+  <div class="filtros">
+    <div class="chips" id="jgChips"></div>
+    <select id="jgEra" aria-label="Período"></select>
+    <select id="jgFase" aria-label="Fase"></select>
+    <select id="jgMando" aria-label="Mando"></select>
+  </div>
+  <div id="jgEscBr"></div>
+  <div id="jgEscAr"></div>
+  <div class="resumo" id="jgResumo"></div>
+  <div id="jgSaldo"></div>
+  <div class="scroll" style="margin-top:18px;max-height:640px;overflow-y:auto"><table class="tbl" id="tJG"><thead><tr><th>Data</th><th class="mob">Fase</th><th>Mandante</th><th style="text-align:center">Placar</th><th>Visitante</th><th>Vitória</th><th class="mob">Obs.</th></tr></thead><tbody></tbody></table></div>
+  <p class="fonte">Fonte: RSSSF, edição por edição (1960–2024), e Wikipedia (2025–2026), conferida com o oGol. Inclui fases preliminares, de grupos (com as semifinais em grupo de 1972 a 1983) e mata-matas. Placar ao fim do jogo, com prorrogação; pênaltis aparecem nas observações e não contam como vitória. O Independiente x Santos de 2018 entra pelo resultado oficial (3 x 0 no tribunal). O Portuguesa que jogou contra o Estudiantes nos anos 1970 é o da Venezuela e não entra.</p>
+</section>
+
+<!-- SECAS -->
+<section id="paises" class="hide">
+  <div class="duas">
+    <div>
+      <h2>8 edições sem título: <em>recorde da Argentina</em></h2>
+      <p class="h2sub">Edições seguidas sem título, até 2026. A seca argentina mais longa antes desta foi de 7 (1987 a 1993).</p>
+      <div id="secas"></div>
+    </div>
+    <div>
+      <h2>8 seguidas: <em>o dobro do recorde argentino</em></h2>
+      <p class="h2sub">Maior sequência de títulos seguidos de cada país. As duas de 4 da Argentina (1967–70 e 1972–75) foram quando o campeão entrava direto na semifinal do ano seguinte.</p>
+      <div id="seqs"></div>
+    </div>
+  </div>
+  <h2>Quantos jogos para ser campeão: <em>de 4 a 20</em></h2>
+  <p class="h2sub">Jogos do campeão em cada edição, com a cor do país. De 1962 a 1987, o campeão entrava direto na semifinal do ano seguinte: 8 dos 26 títulos foram de quem defendia a taça, com 4 a 7 jogos, e 7 desses 8 foram argentinos. Desde 2000, com o campeão começando nos grupos, só 2 de 27 repetiram. Passe o cursor nas barras.</p>
+  <div id="jcGraf"></div>
+  <div class="blocos" id="jcBlocos"></div>
+  <p class="fonte">Barras claras com contorno: campeão que defendia o título. Inclui fases preliminares e jogos de desempate; final em jogo único desde 2019. Fonte: oGol, jogos de cada campeão na edição do título; regulamentos pela Conmebol e Wikipedia (Copa Libertadores records and statistics).</p>
+  <h2>Títulos por país</h2>
+  <p class="h2sub">Total de 1960 a 2026 e o último título.</p>
+  <div id="totais"></div>
+</section>
+
+<!-- CLUBES -->
+<section id="clubes" class="hide">
+  <h2>Dos 8 títulos seguidos, <em>6 são de Flamengo e Palmeiras</em></h2>
+  <p class="h2sub">Nas finais desde 2019, os dois só perderam um para o outro (2021 e 2025).</p>
+  <div class="cards8" id="cards8"></div>
+  <div class="comp" id="fpComp"></div>
+  <h2>Clubes campeões</h2>
+  <p class="h2sub">Títulos por clube, de 1960 a 2026.</p>
+  <div class="chips" id="clChips"></div>
+  <div id="clubesBar" style="margin-top:10px"></div>
+  <div class="duas">
+    <div>
+      <h2>Abel iguala <em>Zubeldía</em></h2>
+      <p class="h2sub">Técnicos com mais títulos da Libertadores. Zubeldía era o técnico do Estudiantes que venceu o Palmeiras na final de 1968.</p>
+      <div id="tecs"></div>
+    </div>
+    <div>
+      <h2>Abel: 3 títulos, 4 finais e <em>6 semis em 7 anos</em></h2>
+      <p class="h2sub">Campanhas do Palmeiras com Abel Ferreira, que assumiu nas oitavas de 2020.</p>
+      <div id="abel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RANKING BRASILEIRO -->
+<section id="brasileiros" class="hide">
+  <h2>O Palmeiras lidera <em>5 de 6 rankings</em> entre os brasileiros</h2>
+  <p class="h2sub">Os 10 brasileiros com mais pontos, vitórias, gols e participações na Libertadores, os que chegaram a 3 finais ou mais e os campeões. O Palmeiras lidera sozinho cinco; em títulos, divide com o Flamengo. Escolha o ranking.</p>
+  <div class="chips" id="rbChips"></div>
+  <div class="resumo" id="rbResumo" style="margin-top:12px"></div>
+  <div id="rbBarras"></div>
+  <p class="fonte" id="rbNota"></p>
+  <p class="fonte">Fonte: oGol, todos os jogos de cada clube na Libertadores (1960–2026, com fases preliminares), até 28/11/2026; bate com o levantamento de Julio Cesar Cardoso (@SheeDJulio), que usa vitória valendo 2 até 1994. Títulos e finais: Conmebol.</p>
+
+  <h2 style="margin-top:44px">Em 2017, era o São Paulo. <em>Hoje, é o Palmeiras</em></h2>
+  <p class="h2sub">O clube brasileiro que liderava cada recorde da Libertadores ao fim de 2017 e quem lidera hoje, depois da final de 28/11/2026.</p>
+  <div class="lid" id="lideres"></div>
+  <p class="fonte">Pontos: vitória valendo 3 em todas as edições, como no ranking acima (com 2 pontos até 1994, quem liderava em 2017 era o Grêmio, 284 x 280 do São Paulo). Em gols, o Palmeiras já liderava em 2017: 287, contra 279 do São Paulo. Semifinais incluem os grupos semifinais até 1987.<br>Fonte: oGol, todos os jogos de cada clube na Libertadores, somados até 2017 e até 28/11/2026 (bate com o levantamento do Julio Cesar Cardoso); semifinais e finais pelas campanhas da Conmebol.</p>
+</section>
+
+<section id="metodo">
+  <h2>Como foi feito</h2>
+  <p><b>Títulos e finais:</b> campeão e vice de cada uma das 67 edições (1960 a 2026), pela Conmebol, com conferência na RSSSF.</p>
+  <p><b>Mata-matas:</b> os 92 confrontos eliminatórios entre clubes brasileiros e argentinos, conferidos edição por edição na Wikipedia e, nos anos em que as chaves aparecem só como imagem (1992 a 2024), na RSSSF, a fonte que a própria Wikipedia cita. Entram ida e volta, jogo único, desempates, chaves de dois times (1960 e 1964), a repescagem de 2004 (São Caetano x Independiente) e o Independiente x Santos de 2018, decidido com o 3 x 0 dado ao Independiente no tribunal. A contagem bate com a da revista Placar.</p>
+  <p><b>Todos os jogos:</b> as 366 partidas entre clubes brasileiros e argentinos, da fase preliminar à final, lidas edição por edição na RSSSF (1960 a 2024) e na Wikipedia (2025 e 2026). Os jogos dos 92 mata-matas batem um a um com a lista acima, e a contagem por clube e por edição de Palmeiras, São Paulo, Grêmio, Santos, Cruzeiro, Flamengo, Corinthians, Internacional e Atlético-MG bate com a do oGol. Placar com prorrogação; jogo decidido nos pênaltis conta como empate. Um levantamento do site Apostagolos, publicado pela Itatiaia em 04/11/2023 (antes da final), somava 314 jogos (124 vitórias brasileiras, 82 empates e 108 argentinas), sem informar o recorte; nesta contagem, são 316 até a mesma data (125, 83 e 108).</p>
+  <p><b>Ranking brasileiro e 2017 x hoje:</b> jogos, vitórias, gols e pontos de cada clube pelo oGol (o mesmo número do levantamento de Julio Cesar Cardoso), com vitória valendo 3 pontos em todas as edições, para comparar épocas na mesma régua. Semifinais e finais pelas campanhas de cada edição.</p>
+  <p><b>Vagas x títulos:</b> participantes de cada edição pela Wikipedia (número de times da edição) e clubes de cada país pelas listas de campanhas da Wikipedia em espanhol, conferidas em 29/11/2026 (corrigidos dois erros da lista argentina: Santos em 1984 e Grêmio em 1998). Marcos da linha do tempo: campeão direto na semifinal (1962 a 1987), mata-mata desde as oitavas com o campeão entrando nelas (1988 a 1999), entrada (1998) e saída (2017) dos mexicanos, 32 times com o campeão desde os grupos (2000), 47 times com torneio de fevereiro a novembro e vaga para o campeão da Sul-Americana (2017) e final em jogo único (2019). Vagas sem as do campeão: total do país menos a vaga extra do campeão da Libertadores anterior e, desde 2017, a do campeão da Sul-Americana.</p>
+  <p><b>Secas e sequências:</b> edições, não anos. A Libertadores teve uma edição por ano desde 1960.</p>
+  <p><b>Jogos do campeão:</b> todos os jogos de cada campeão na edição do título, pelo oGol, com fases preliminares e desempates. Regra de entrada do campeão anterior: direto na semifinal de 1962 a 1987, nas oitavas de 1988 a 1999 e na fase de grupos desde 2000 (Wikipedia, Copa Libertadores records and statistics).</p>
+  <p><b>Títulos por década:</b> década cheia, de 1960 a 2019; os anos 2020 vão de 2020 a 2026. O recorte "desde 2017" acompanha a mudança de formato.</p>
+</section>
+<footer class="rodape">
+  <p>Canal do Canedo · Brasil x Argentina na Libertadores · dados até 28/11/2026 · Fonte: Conmebol, Wikipedia, RSSSF e Placar</p>
+  <span>@vcanedo</span>
+</footer>
+</div>
+<div id="tip" role="status" aria-live="polite"></div>
+<script type="application/json" id="dados">__DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById('dados').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COR = {BRA:'#00A043', ARG:'#2F80C9', URU:'#0E2F66'};
+const corPais = p => COR[p] || '#9E9E9E';
+const PAISES = {BRA:'Brasil',ARG:'Argentina',URU:'Uruguai',PAR:'Paraguai',COL:'Colômbia',CHI:'Chile',ECU:'Equador',PER:'Peru',MEX:'México',POR:'Portugal'};
+const FLAGS = {
+ BRA:'<rect width="30" height="20" fill="#009C3B"/><polygon points="15,2.2 27.6,10 15,17.8 2.4,10" fill="#FFDF00"/><circle cx="15" cy="10" r="4.3" fill="#002776"/>',
+ ARG:'<rect width="30" height="20" fill="#74ACDF"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><circle cx="15" cy="10" r="2.2" fill="#F6B40E"/>',
+ URU:'<rect width="30" height="20" fill="#fff"/>'+[1,3,5,7].map(i=>`<rect y="${i*20/9}" width="30" height="${20/9}" fill="#0038A8"/>`).join('')+'<rect width="13" height="11.1" fill="#fff"/><circle cx="6.5" cy="5.5" r="3" fill="#FCD116"/>',
+ CHI:'<rect width="30" height="20" fill="#fff"/><rect y="10" width="30" height="10" fill="#D52B1E"/><rect width="10" height="10" fill="#0039A6"/><polygon points="5,2.2 5.9,4.8 8.6,4.8 6.4,6.4 7.2,9 5,7.4 2.8,9 3.6,6.4 1.4,4.8 4.1,4.8" fill="#fff"/>',
+ ECU:'<rect width="30" height="20" fill="#FFDD00"/><rect y="10" width="30" height="5" fill="#034EA2"/><rect y="15" width="30" height="5" fill="#ED1C24"/><circle cx="15" cy="10" r="3" fill="#7A5C2E" opacity=".85"/>',
+ COL:'<rect width="30" height="20" fill="#FCD116"/><rect y="10" width="30" height="5" fill="#003893"/><rect y="15" width="30" height="5" fill="#CE1126"/>',
+ PAR:'<rect width="30" height="20" fill="#D52B1E"/><rect y="6.67" width="30" height="6.67" fill="#fff"/><rect y="13.33" width="30" height="6.67" fill="#0038A8"/><circle cx="15" cy="10" r="2.3" fill="none" stroke="#0038A8" stroke-width=".8"/>',
+ PER:'<rect width="30" height="20" fill="#D91023"/><rect x="10" width="10" height="20" fill="#fff"/>',
+ MEX:'<rect width="10" height="20" fill="#006847"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE1126"/><circle cx="15" cy="10" r="2.4" fill="#8C6A3F"/>',
+ POR:'<rect width="30" height="20" fill="#FF0000"/><rect width="12" height="20" fill="#006600"/><circle cx="12" cy="10" r="3.4" fill="#FFCC00"/>'};
+const flag = cc => FLAGS[cc] ? `<svg class="flag" viewBox="0 0 30 20" role="img" aria-label="${PAISES[cc]}"><title>${PAISES[cc]}</title>${FLAGS[cc]}</svg>` : '';
+const ini = n => n.replace(/[^A-Za-zÀ-ú' -]/g,'').replace(/'/g,'').split(/[ -]+/).filter(w => w && !['de','del','la','y'].includes(w.toLowerCase())).slice(0,3).map(w => w[0]).join('').toUpperCase();
+const escudo = (n, cls='esc') => D.esc[n] ? `<img class="${cls}" src="${D.esc[n]}" alt="">` : `<span class="esc-ph" aria-hidden="true">${ini(n)}</span>`;
+const clube = (n, cls='') => `<span class="cl ${cls}">${escudo(n)}<span>${esc(n)}</span></span>`;
+const ERAS = [['Tudo',1960,2026],['Anos 1960',1960,1969],['Anos 1970',1970,1979],['Anos 1980',1980,1989],['Anos 1990',1990,1999],['Anos 2000',2000,2009],['Anos 2010',2010,2019],['Anos 2020',2020,2026],['Desde 2017 (formato atual)',2017,2026]];
+const FIN = D.finais.map(([a,pc,c,pv,v]) => ({a,pc,c,pv,v}));
+const MM = D.mm.map(([a,f,br,ar,w,d],i) => ({a,f,br,ar,w,d,i}));
+const FP = new Set(['Flamengo','Palmeiras']);
+
+/* tooltip */
+const tip = $('tip');
+function mostra(e, html){ tip.innerHTML = html; tip.style.opacity = 1; const x = e.clientX, y = e.clientY, w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(6, Math.min(innerWidth - w - 6, x + 14)) + 'px'; tip.style.top = (y + h + 30 > innerHeight ? y - h - 14 : y + 16) + 'px'; }
+function esconde(){ tip.style.opacity = 0; }
+document.addEventListener('scroll', esconde, {passive:true});
+
+function chips(id, ops, st, k, cb){
+  const el = $(id);
+  el.innerHTML = ops.map(([v,t]) => `<button class="chip" data-v="${v}" aria-pressed="${st[k]===v}">${t}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => { st[k] = b.dataset.v; el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(); });
+}
+function opcoes(id, ops){ $(id).innerHTML = ops.map(([v,t]) => `<option value="${esc(v)}">${esc(t)}</option>`).join(''); }
+function barras(L, max, cor, k = 0.66){ return L.map(r => { const w = Math.max(0.6, 100 * k * r.v / max);
+  return `<div class="hb"><div class="rot">${r.rot}</div><div class="tr"><i style="width:${w}%;background:${r.cor||cor}"></i><span style="--w:${w}%;color:${r.cor||cor}">${r.txt}</span></div></div>`; }).join(''); }
+
+/* KPIs */
+function kpis(){
+  const t = p => FIN.filter(f => f.pc === p).length;
+  const br = MM.filter(m => m.w === 'BR').length, ar = MM.length - br;
+  const hh = FIN.filter(f => (f.pc==='BRA'&&f.pv==='ARG')||(f.pc==='ARG'&&f.pv==='BRA'));
+  const hh12 = hh.filter(f => f.a >= 2012);
+  $('kpis').innerHTML = `
+  <div class="kpi destaque"><span class="rot">Títulos</span><b><span class="cbr">${t('BRA')}</span> x <span class="car">${t('ARG')}</span></b><span class="det">${flag('BRA')}Brasil x ${flag('ARG')}Argentina · sozinho na frente pela 1ª vez desde 1964</span></div>
+  <div class="kpi"><span class="rot">Títulos seguidos</span><b class="cbr">8</b><span class="det">${flag('BRA')}Brasil, de 2019 a 2026 · recorde ${flag('ARG')}argentino: 4</span></div>
+  <div class="kpi"><span class="rot">Mata-matas</span><b><span class="cbr">${br}</span> x <span class="car">${ar}</span></b><span class="det">${MM.length} confrontos · desde a final de 2019, ${MM.filter(m=>m.a>=2019&&!(m.a===2019&&m.f!=='Final')&&m.w==='BR').length} x ${MM.filter(m=>m.a>=2019&&!(m.a===2019&&m.f!=='Final')&&m.w==='AR').length}</span></div>
+  <div class="kpi"><span class="rot">Finais ${flag('BRA')}Brasil x ${flag('ARG')}Argentina</span><b><span class="cbr">${hh12.filter(f=>f.pc==='BRA').length}</span> x <span class="car">${hh12.filter(f=>f.pc==='ARG').length}</span> <small class="kd">desde 2012</small></b><span class="det">no total, ${hh.filter(f=>f.pc==='ARG').length} x ${hh.filter(f=>f.pc==='BRA').length} para a Argentina</span></div>`;
+}
+
+/* ---------- LINHA DO TEMPO ---------- */
+const MARC = [[1962,'O campeão passa a entrar direto na semifinal do ano seguinte (até 1987)'],[1988,'Oitavas, quartas e semis em mata-mata; o campeão entra nas oitavas (até 1999)'],[1992,'São Paulo de Telê campeão: começa o equilíbrio'],[1998,'Mexicanos entram'],[2000,'32 times; o campeão passa a jogar a fase de grupos'],[2017,'47 times, ano todo, mexicanos fora; campeão da Sul-Americana ganha vaga'],[2019,'Final em jogo único']];
+function linha(){
+  const box = $('linha'), W = Math.max(320, box.clientWidth || 900), mob = W < 600, H = mob ? 300 : 400;
+  const ml = 30, mr = mob ? 44 : 118, mt = 18, mb = 30, a0 = 1959.5, a1 = 2026.5, ymax = 27;
+  const X = a => ml + (a - a0) / (a1 - a0) * (W - ml - mr), Y = v => mt + (1 - v / ymax) * (H - mt - mb);
+  const ac = {BRA:0, ARG:0, URU:0}, serie = [];
+  FIN.forEach(f => { if (f.pc in ac) ac[f.pc]++; serie.push({...f, ...ac}); });
+  let s = `<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Títulos acumulados de Brasil, Argentina e Uruguai, 1960 a 2026">`;
+  s += `<rect x="${X(2016.5)}" y="${mt}" width="${X(2026.5)-X(2016.5)}" height="${H-mt-mb}" fill="#F1EBF6"/>`;
+  s += `<text x="${X(2016.5)+6}" y="${H-mb-24}" font-size="12" font-weight="700" fill="#400078">2017–26</text><text x="${X(2016.5)+6}" y="${H-mb-9}" font-size="12" fill="#400078">9 x 1</text>`;
+  for (let v = 0; v <= 25; v += 5) s += `<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E3E3E3"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5C5C5C">${v}</text>`;
+  const tk = mob ? [1960,1980,2000,2026] : [1960,1970,1980,1990,2000,2010,2026];
+  tk.forEach(a => s += `<text x="${X(a)}" y="${H-8}" text-anchor="middle" font-size="12" fill="#5C5C5C">${a}</text>`);
+  const passo = p => { let d = ''; serie.forEach((r,i) => { const x = X(r.a - 0.5), y = Y(i ? serie[i-1][p] : 0), x2 = X(r.a + 0.5);
+      d += (i ? `L${x},${y}` : `M${x},${y}`) + `L${x},${Y(r[p])}L${x2},${Y(r[p])}`; }); return d; };
+  ['URU','ARG','BRA'].forEach(p => s += `<path d="${passo(p)}" fill="none" stroke="${COR[p]}" stroke-width="${p==='URU'?2.5:3.5}" stroke-linejoin="round"/>`);
+  MARC.forEach(([a],i) => s += `<line x1="${X(a)}" x2="${X(a)}" y1="${mt+18}" y2="${H-mb}" stroke="#400078" stroke-width="1" stroke-dasharray="2 3" opacity=".5"/><circle cx="${X(a)}" cy="${mt+9}" r="8" fill="#400078"/><text x="${X(a)}" y="${mt+13}" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">${i+1}</text>`);
+  // maior vantagem argentina e 2009
+  const gap = (a, txt, lado) => { const r = serie[a-1960], xg = X(a), ya = Y(r.ARG), yb = Y(r.BRA);
+    return `<line x1="${xg}" x2="${xg}" y1="${ya+4}" y2="${yb-4}" stroke="#141414" stroke-width="1.5"/><line x1="${xg-4}" x2="${xg+4}" y1="${ya+4}" y2="${ya+4}" stroke="#141414" stroke-width="1.5"/><line x1="${xg-4}" x2="${xg+4}" y1="${yb-4}" y2="${yb-4}" stroke="#141414" stroke-width="1.5"/>`
+      + `<text x="${xg + (lado ? 7 : -7)}" y="${(ya+yb)/2+4}" text-anchor="${lado ? 'start' : 'end'}" font-size="${mob?11:12}" font-weight="700" fill="#141414">${txt}</text>`; };
+  if (!mob) { s += gap(1989, '10 de vantagem', 1); s += gap(2009, '9 em 2009', 0); }
+  $('marcos').innerHTML = MARC.map(([a,t],i) => `<li><b>${i+1}</b>${a}: ${t}</li>`).join('');
+  const fim = serie[serie.length-1];
+  let mx = {d:-99}; serie.forEach(r => { const d = r.ARG - r.BRA; if (d > mx.d) mx = {d, a:r.a, r}; });
+  const ult = serie.filter(r => r.ARG - r.BRA === mx.d).pop(), r09 = serie[2009-1960];
+  const dep = FIN.filter(f => f.a > 2009), db = dep.filter(f => f.pc==='BRA').length, da = dep.filter(f => f.pc==='ARG').length;
+  $('curios').innerHTML = `<span><b>Maior vantagem argentina: ${mx.d} títulos</b> (${mx.r.ARG} x ${mx.r.BRA}, de ${mx.a} a ${ult.a})</span><span>Em 2009, ainda era de <b>${r09.ARG - r09.BRA}</b> (${r09.ARG} x ${r09.BRA})</span><span>De 2010 para cá: <b class="cbr">Brasil ${db}</b> x <b class="car">${da} Argentina</b></span>`;
+  [['BRA',-6],['ARG',12],['URU',4]].forEach(([p,dy]) => s += `<text x="${W-mr+8}" y="${Y(fim[p])+dy}" font-size="${mob?13:15}" font-weight="700" fill="${COR[p]}">${fim[p]} ${mob?'':PAISES[p]}</text>`);
+  s += `<line id="guia" x1="0" x2="0" y1="${mt}" y2="${H-mb}" stroke="#141414" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>`;
+  s += `<rect id="capt" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent"/></svg>`;
+  box.innerHTML = s;
+  const capt = box.querySelector('#capt'), guia = box.querySelector('#guia'), svg = box.querySelector('svg');
+  const move = e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width;
+    const a = Math.max(1960, Math.min(2026, Math.round(a0 + (px - ml) / (W - ml - mr) * (a1 - a0)))), row = serie[a - 1960];
+    guia.setAttribute('x1', X(a)); guia.setAttribute('x2', X(a)); guia.setAttribute('opacity', 1);
+    const jc = D.jc[a], def = a >= 1962 && row.c === serie[a-1961].c, mk = MARC.findIndex(m => m[0] === a);
+    mostra(e, `<b>${a}</b>${mk >= 0 ? ` <span class="mk">${mk+1}</span> ${MARC[mk][1]}` : ''}<br>Campeão: ${esc(row.c)} ${PAISES[row.pc] ? '('+PAISES[row.pc]+')' : ''}${jc ? ` · ${jc[0]} jogos (${jc[1]}V ${jc[2]}E ${jc[3]}D)` : ''}${def ? `<br><i>Defendia o título${a <= 1987 ? ' e entrou direto na semifinal' : a <= 1999 ? ' e entrou direto nas oitavas' : ''}</i>` : ''}<br>Vice: ${esc(row.v)} (${PAISES[row.pv]})<br><span style="color:${COR.BRA};font-weight:700">Brasil ${row.BRA}</span> · <span style="color:${COR.ARG};font-weight:700">Argentina ${row.ARG}</span> · <span style="color:${COR.URU};font-weight:700">Uruguai ${row.URU}</span>${D.vagas[a] ? `<br>Participantes: ${D.vagas[a][0]} · Brasil ${D.vagas[a][1]} · Argentina ${D.vagas[a][2]}` : ''}`); };
+  capt.addEventListener('pointermove', move); capt.addEventListener('pointerdown', move);
+  capt.addEventListener('pointerleave', () => { esconde(); guia.setAttribute('opacity', 0); });
+}
+
+/* ---------- FUNIL (vagas x títulos) ---------- */
+const FUNIL = {BRA:[[117,874,81,470],[105,845,70,450],[62,232,38,80],[33,116,23,40],[21,58,14,20],[12,29,9,10]], ARG:[[113,874,65,470],[104,845,60,450],[50,232,26,80],[27,116,14,40],[13,58,6,20],[9,29,1,10]]};
+function funil(){
+  $('funil').innerHTML = ['BRA','ARG'].map(p => `<div><h3>${flag(p)}${PAISES[p]}</h3>` + ['Vagas','Vagas sem campeão','Quartas','Semifinais','Finais','Títulos'].map((et,i) => {
+    const [a1,b1,a2,b2] = FUNIL[p][i], va = 100*a1/b1, vb = 100*a2/b2, lo = Math.min(va,vb), hi = Math.max(va,vb), sobe = vb >= va;
+    return `<div class="fr"><div class="et"><b>${et}</b><small>${a1}/${b1} · ${a2}/${b2}</small></div><div class="tk"><span class="seg" style="left:${lo}%;width:${hi-lo}%"></span>
+      <span class="d a" style="left:${va}%"></span><span class="d" style="left:${vb}%;background:${COR[p]}"></span>
+      <span class="v" style="${sobe ? `right:${100-va}%;margin-right:12px` : `left:${va}%;margin-left:12px`};color:#5C5C5C">${Math.round(va)}%</span>
+      <span class="v b" style="${sobe ? `left:${vb}%;margin-left:12px` : `right:${100-vb}%;margin-right:12px`};color:${COR[p]}">${Math.round(vb)}%</span></div></div>`; }).join('') + '</div>').join('')
+    + '';
+}
+
+/* ---------- ERAS ---------- */
+const sEra = {e:'7'};
+function eras(){
+  const [lab,a0,a1] = ERAS[+sEra.e], L = FIN.filter(f => f.a >= a0 && f.a <= a1), c = {};
+  L.forEach(f => c[f.pc] = (c[f.pc]||0) + 1);
+  const rows = Object.entries(c).sort((x,y) => y[1]-x[1]).map(([p,v]) => ({rot:`${flag(p)}<span>${PAISES[p]}</span>`, v, txt:`${v}`, cor: corPais(p)}));
+  $('eraBarras').innerHTML = barras(rows, Math.max(...rows.map(r=>r.v)));
+  const br = c.BRA||0, ar = c.ARG||0;
+  const fr = {Tudo:'No total, o Brasil passou à frente só agora, com o título do Palmeiras em 2026.',
+    'Anos 1960':'Peñarol e Santos abrem a história; a Argentina chega com Independiente, Racing e Estudiantes. Desde 1962, o campeão entrava direto na semifinal seguinte.',
+    'Anos 1970':'A década argentina: 7 de 10, com 4 seguidos do Independiente; nos três últimos, entrou direto na semifinal por ser o campeão.',
+    'Anos 1980':'A década uruguaia (4 títulos). A Argentina ganha 3, o Brasil 2 (Flamengo e Grêmio).',
+    'Anos 1990':'A primeira virada brasileira: 6 de 10, com São Paulo, Grêmio, Cruzeiro, Vasco e Palmeiras.',
+    'Anos 2000':'A volta argentina: 4 títulos do Boca, 3 deles com Carlos Bianchi.',
+    'Anos 2010':'O Brasil retoma a frente da década, mas River (2) e San Lorenzo ainda ganham.',
+    'Anos 2020':'7 de 7 para o Brasil, com 4 clubes diferentes. Nenhum argentino ganhou na década.',
+    'Desde 2017 (formato atual)':'Desde a mudança de 2017 (47 times, ano todo, mexicanos fora): 9 de 10 para o Brasil, com 5 clubes. A melhor janela argentina foi de 8 em 10, com 3 clubes.'}[lab];
+  $('eraTexto').innerHTML = `<p class="placar-g" style="margin:0"><span class="cbr">${flag('BRA')}Brasil ${br}</span> x <span class="car">${ar} Argentina${flag('ARG')}</span></p><p style="margin:6px 0 0">${L.length} edições, de ${a0} a ${a1}. ${fr}</p>`;
+}
+
+/* ---------- FINAIS ---------- */
+const sFin = {k:'', e:'0'};
+const FILT_FIN = {'':['Todas',()=>true], hh:[`${flag('BRA')} x ${flag('ARG')}`,f=>(f.pc==='BRA'&&f.pv==='ARG')||(f.pc==='ARG'&&f.pv==='BRA')],
+  br:[`Com ${flag('BRA')}`,f=>f.pc==='BRA'||f.pv==='BRA'], ar:[`Com ${flag('ARG')}`,f=>f.pc==='ARG'||f.pv==='ARG'],
+  bre:[`${flag('BRA')} x estrangeiro`,f=>(f.pc==='BRA')!==(f.pv==='BRA')]};
+function finais(){
+  const [,a0,a1] = ERAS[+sFin.e], L = FIN.filter(f => f.a >= a0 && f.a <= a1 && FILT_FIN[sFin.k][1](f)).reverse();
+  const tb = p => L.filter(f => f.pc === p).length;
+  $('finResumo').innerHTML = `<span><b>${L.length}</b> finais</span><span>Títulos: <b class="cbr">Brasil ${tb('BRA')}</b> · <b class="car">Argentina ${tb('ARG')}</b> · outros <b>${L.length - tb('BRA') - tb('ARG')}</b></span>`;
+  $('tFin').querySelector('tbody').innerHTML = L.map(f => `<tr${f.a>=2019&&f.pc==='BRA'?'':''}><td class="n"><b>${f.a}</b></td>
+    <td><span class="cl venc">${flag(f.pc)}${escudo(f.c)}<span>${esc(f.c)}</span></span></td>
+    <td><span class="cl perd">${flag(f.pv)}${escudo(f.v)}<span>${esc(f.v)}</span></span></td></tr>`).join('');
+}
+
+/* ---------- MATA-MATAS ---------- */
+const sMM = {k:'', e:'0', f:'', br:'', ar:''};
+function mmFiltro(){ const [,a0,a1] = ERAS[+sMM.e];
+  return MM.filter(m => m.a >= a0 && m.a <= a1 && (!sMM.f || m.f === sMM.f) && (!sMM.br || m.br === sMM.br) && (!sMM.ar || m.ar === sMM.ar)
+    && (sMM.k === '' || (sMM.k === 'fp' ? FP.has(m.br) : !FP.has(m.br)))); }
+function matas(){
+  const L = mmFiltro(), br = L.filter(m => m.w === 'BR').length, ar = L.length - br;
+  $('mmResumo').innerHTML = L.length ? `<span class="placar-g"><span class="cbr">${flag('BRA')}Brasil ${br}</span> x <span class="car">${ar} Argentina${flag('ARG')}</span></span><span><b>${L.length}</b> confronto${L.length===1?'':'s'}</span>` : '<span>Nenhum confronto nesse recorte.</span>';
+  saldo(L); marcaEsc();
+  $('tMM').querySelector('tbody').innerHTML = [...L].reverse().map(m => `<tr>
+    <td class="n"><b>${m.a}</b></td><td>${m.f}</td>
+    <td>${clube(m.br, m.w==='BR'?'venc':'perd')}</td><td>${clube(m.ar, m.w==='AR'?'venc':'perd')}</td>
+    <td><span class="pill ${m.w}">${m.w==='BR'?'Brasil':'Argentina'}</span></td><td class="det mob">${esc(m.d)}</td></tr>`).join('');
+}
+function saldo(L){
+  const box = $('saldo');
+  if (!L.length){ box.innerHTML = ''; return; }
+  const W = Math.max(320, box.clientWidth || 900), mob = W < 600, H = mob ? 260 : 330, ml = 34, mr = 46, mt = 16, mb = 30;
+  let s0 = 0; const pts = L.map(m => ({m, s: s0 += (m.w === 'BR' ? 1 : -1)}));
+  const lo = Math.min(-1, ...pts.map(p => p.s)) - 1, hi = Math.max(1, ...pts.map(p => p.s)) + 1, n = pts.length;
+  const X = i => ml + (i + 0.5) / n * (W - ml - mr), Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
+  let d = `M${ml},${Y(0)}`; pts.forEach((p,i) => { d += `L${X(i)-((W-ml-mr)/n)/2},${Y(i?pts[i-1].s:0)}L${X(i)-((W-ml-mr)/n)/2},${Y(p.s)}`; }); d += `L${W-mr},${Y(pts[n-1].s)}`;
+  const area = d + `L${W-mr},${Y(0)}Z`;
+  let s = `<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Saldo acumulado dos mata-matas Brasil x Argentina"><defs>
+    <clipPath id="cpos"><rect x="0" y="0" width="${W}" height="${Y(0)}"/></clipPath><clipPath id="cneg"><rect x="0" y="${Y(0)}" width="${W}" height="${H}"/></clipPath></defs>`;
+  const passoY = (hi - lo) > 24 ? 10 : 5;
+  for (let v = Math.ceil(lo / passoY) * passoY; v <= hi; v += passoY) s += `<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?'#141414':'#E3E3E3'}" stroke-width="${v===0?1.5:1}"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5C5C5C">${v>0?'+'+v:v}</text>`;
+  s += `<path d="${area}" fill="#00A043" opacity=".22" clip-path="url(#cpos)"/><path d="${area}" fill="#2F80C9" opacity=".22" clip-path="url(#cneg)"/>`;
+  s += `<path d="${d}" fill="none" stroke="#400078" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const dec = []; let ult = -99; pts.forEach((p,i) => { const dd = Math.floor(p.m.a / 10) * 10; if (dd !== ult && (!dec.length || X(i) - dec[dec.length-1][0] > (mob ? 46 : 40))) { dec.push([X(i), p.m.a]); } ult = dd; });
+  dec.forEach(([x,a]) => s += `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="12" fill="#5C5C5C">${a}</text>`);
+  const imin = pts.reduce((b,p,i) => p.s < pts[b].s ? i : b, 0);
+  if (pts[imin].s < 0) s += `<circle cx="${X(imin)}" cy="${Y(pts[imin].s)}" r="4.5" fill="#2F80C9"/><text x="${X(imin)}" y="${Y(pts[imin].s)+18}" text-anchor="middle" font-size="12" font-weight="700" fill="#2F80C9">${pts[imin].s} (${pts[imin].m.a})</text>`;
+  s += `<circle cx="${X(n-1)}" cy="${Y(pts[n-1].s)}" r="4.5" fill="#400078"/><text x="${W-mr+8}" y="${Y(pts[n-1].s)+5}" text-anchor="start" font-size="14" font-weight="700" fill="#400078">${pts[n-1].s>0?'+':''}${pts[n-1].s}</text>`;
+  s += `<line id="guia2" x1="0" x2="0" y1="${mt}" y2="${H-mb}" stroke="#141414" stroke-dasharray="3 3" opacity="0"/><rect id="capt2" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent"/></svg>`;
+  box.innerHTML = s;
+  const svg = box.querySelector('svg'), capt = box.querySelector('#capt2'), guia = box.querySelector('#guia2');
+  const move = e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(n - 1, Math.floor((px - ml) / (W - ml - mr) * n))), p = pts[i];
+    guia.setAttribute('x1', X(i)); guia.setAttribute('x2', X(i)); guia.setAttribute('opacity', 1);
+    mostra(e, `<b>${p.m.a} · ${p.m.f}</b><br>${esc(p.m.br)} x ${esc(p.m.ar)}<br>Passou: <b style="color:${p.m.w==='BR'?COR.BRA:COR.ARG}">${esc(p.m.w==='BR'?p.m.br:p.m.ar)}</b>${p.m.d?' · '+esc(p.m.d):''}<br>Saldo: <b>${p.s>0?'+':''}${p.s}</b> (${i+1}º confronto)`); };
+  capt.addEventListener('pointermove', move); capt.addEventListener('pointerdown', move);
+  capt.addEventListener('pointerleave', () => { esconde(); guia.setAttribute('opacity', 0); });
+}
+const desde20 = m => m.a > 2020 || (m.a === 2020 && (m.f === 'Semifinal' || m.f === 'Final'));
+function compFP(id){
+  const L = MM.filter(desde20), f = L.filter(m => FP.has(m.br)), o = L.filter(m => !FP.has(m.br));
+  const pl = A => `<span class="cbr">${A.filter(m=>m.w==='BR').length}</span> x <span class="car">${A.filter(m=>m.w==='AR').length}</span>`;
+  $(id).innerHTML = `<div><span><span class="escs">${escudo('Flamengo')}${escudo('Palmeiras')}</span>contra argentinos, das semis de 2020 a 2026</span><b class="big">${pl(f)}</b></div>
+    <div><span>Os outros brasileiros, no mesmo período</span><b class="big">${pl(o)}</b></div>`;
+}
+
+function carrascos(){
+  const cnt = (w, k) => { const c = {}; MM.filter(m => m.w === w).forEach(m => c[m[k]] = (c[m[k]] || 0) + 1); return c; };
+  const topo = c => { const mx = Math.max(...Object.values(c)); return [Object.keys(c).filter(n => c[n] === mx).sort((a,b) => a.localeCompare(b,'pt')), mx, Object.values(c).sort((a,b) => b-a)[Object.keys(c).filter(n => c[n] === mx).length]]; };
+  const [an, av, a2] = topo(cnt('AR','ar')), [bn, bv] = topo(cnt('BR','br'));
+  const tAR = MM.filter(m => m.w === 'AR').length;
+  $('mmComp').innerHTML = `<div><span><span class="escs">${an.map(n => escudo(n)).join('')}</span>${an.join(', ')}: o argentino que mais eliminou brasileiros, ${Math.round(100*av/tAR)}% de todas as classificações argentinas (o 2º tem ${a2})</span><b class="big car">${av}</b></div>
+    <div><span><span class="escs">${bn.map(n => escudo(n)).join('')}</span>${bn.join(', ')}: os brasileiros que mais eliminaram argentinos</span><b class="big cbr">${bv}</b></div>`;
+}
+
+/* ---------- TODOS OS JOGOS ---------- */
+const JG = D.jogos.map((j,i) => { const bh = j.pb === 'h'; return {...j, i, br: bh ? j.h : j.v, ar: bh ? j.v : j.h, gb: bh ? j.gh : j.gv, ga: bh ? j.gv : j.gh, w: j.gh === j.gv ? 'E' : ((j.gh > j.gv) === bh ? 'BR' : 'AR')}; });
+const sJG = {k:'', e:'0', f:'', br:'', ar:'', m:''};
+function jgFiltro(o){ const [,a0,a1] = ERAS[+o.e];
+  return JG.filter(j => j.a >= a0 && j.a <= a1 && (!o.f || j.f === o.f) && (!o.br || j.br === o.br) && (!o.ar || j.ar === o.ar)
+    && (o.k === '' || (o.k === 'fp' ? FP.has(j.br) : !FP.has(j.br)))
+    && (!o.m || (o.m === 'n' ? j.n : (!j.n && ((o.m === 'br') === (j.pb === 'h')))))); }
+const dataBR = d => d ? d.slice(8,10) + '/' + d.slice(5,7) + '/' + d.slice(0,4) : '–';
+function jogos(){
+  const L = jgFiltro(sJG), n = L.length, b = L.filter(j => j.w === 'BR').length, a = L.filter(j => j.w === 'AR').length, e = n - b - a;
+  const gb = L.reduce((s,j) => s + j.gb, 0), ga = L.reduce((s,j) => s + j.ga, 0);
+  $('jgResumo').innerHTML = n ? `<div class="jg-kpi"><span><b class="cbr">${b}</b> vitórias brasileiras</span><span><b style="color:#9E9E9E">${e}</b> empates</span><span><b class="car">${a}</b> vitórias argentinas</span></div>
+    <span><b>${n}</b> jogo${n===1?'':'s'} · gols <b class="cbr">${gb}</b> x <b class="car">${ga}</b> · aproveitamento brasileiro <b>${Math.round(100*(3*b+e)/(3*n))}%</b></span>` : '<span>Nenhum jogo nesse recorte.</span>';
+  saldoJG(L);
+  $('tJG').querySelector('tbody').innerHTML = [...L].reverse().map(j => `<tr>
+    <td>${dataBR(j.d)}</td><td class="mob">${j.f}</td>
+    <td>${clube(j.h, j.gh > j.gv ? 'venc' : j.gh < j.gv ? 'perd' : '')}</td><td class="plc">${j.gh} x ${j.gv}</td><td>${clube(j.v, j.gv > j.gh ? 'venc' : j.gv < j.gh ? 'perd' : '')}</td>
+    <td><span class="pill ${j.w}">${j.w === 'BR' ? 'Brasil' : j.w === 'AR' ? 'Argentina' : 'Empate'}</span></td>
+    <td class="det mob">${[j.n ? 'campo neutro' : '', j.o].filter(Boolean).map(esc).join(' · ')}</td></tr>`).join('');
+  marcaEscJG();
+}
+function saldoJG(L){
+  const box = $('jgSaldo'); if (!L.length){ box.innerHTML = ''; return; }
+  const W = Math.max(320, box.clientWidth || 900), mob = W < 600, H = mob ? 240 : 300, ml = 34, mr = 46, mt = 16, mb = 30;
+  let s0 = 0; const pts = L.map(j => ({j, s: s0 += (j.w === 'BR' ? 1 : j.w === 'AR' ? -1 : 0)}));
+  const lo = Math.min(-1, ...pts.map(p => p.s)) - 1, hi = Math.max(1, ...pts.map(p => p.s)) + 1, n = pts.length, cw = (W - ml - mr) / n;
+  const X = i => ml + (i + 0.5) * cw, Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
+  let d = `M${ml},${Y(0)}`; pts.forEach((p,i) => { d += `L${X(i)-cw/2},${Y(i?pts[i-1].s:0)}L${X(i)-cw/2},${Y(p.s)}`; }); d += `L${W-mr},${Y(pts[n-1].s)}`;
+  const area = d + `L${W-mr},${Y(0)}Z`;
+  let s = `<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Saldo acumulado de vitórias"><defs><clipPath id="jpos"><rect x="0" y="0" width="${W}" height="${Y(0)}"/></clipPath><clipPath id="jneg"><rect x="0" y="${Y(0)}" width="${W}" height="${H}"/></clipPath></defs>`;
+  const passo = (hi - lo) > 40 ? 20 : (hi - lo) > 16 ? 10 : 5;
+  for (let v = Math.ceil(lo / passo) * passo; v <= hi; v += passo) s += `<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===0?'#141414':'#E3E3E3'}" stroke-width="${v===0?1.5:1}"/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#5C5C5C">${v>0?'+'+v:v}</text>`;
+  s += `<path d="${area}" fill="#00A043" opacity=".22" clip-path="url(#jpos)"/><path d="${area}" fill="#2F80C9" opacity=".22" clip-path="url(#jneg)"/><path d="${d}" fill="none" stroke="#400078" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const dec = []; pts.forEach((p,i) => { if ((!i || Math.floor(p.j.a/10) !== Math.floor(pts[i-1].j.a/10)) && (!dec.length || X(i) - dec[dec.length-1][0] > 44)) dec.push([X(i), p.j.a]); });
+  dec.forEach(([x,a]) => s += `<text x="${x}" y="${H-8}" text-anchor="middle" font-size="12" fill="#5C5C5C">${a}</text>`);
+  const imin = pts.reduce((b,p,i) => p.s < pts[b].s ? i : b, 0);
+  if (pts[imin].s < 0) s += `<circle cx="${X(imin)}" cy="${Y(pts[imin].s)}" r="4.5" fill="#2F80C9"/><text x="${X(imin)}" y="${Y(pts[imin].s)+18}" text-anchor="middle" font-size="12" font-weight="700" fill="#2F80C9">${pts[imin].s} (${pts[imin].j.a})</text>`;
+  s += `<circle cx="${X(n-1)}" cy="${Y(pts[n-1].s)}" r="4.5" fill="#400078"/><text x="${W-mr+8}" y="${Y(pts[n-1].s)+5}" text-anchor="start" font-size="14" font-weight="700" fill="#400078">${pts[n-1].s>0?'+':''}${pts[n-1].s}</text>`;
+  s += `<line id="guia3" x1="0" x2="0" y1="${mt}" y2="${H-mb}" stroke="#141414" stroke-dasharray="3 3" opacity="0"/><rect id="capt3" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent"/></svg>`;
+  box.innerHTML = s;
+  const svg = box.querySelector('svg'), capt = box.querySelector('#capt3'), guia = box.querySelector('#guia3');
+  const move = e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(n - 1, Math.floor((px - ml) / cw))), p = pts[i];
+    guia.setAttribute('x1', X(i)); guia.setAttribute('x2', X(i)); guia.setAttribute('opacity', 1);
+    mostra(e, `<b>${dataBR(p.j.d)} · ${p.j.f}</b><br>${esc(p.j.h)} ${p.j.gh} x ${p.j.gv} ${esc(p.j.v)}${p.j.o ? '<br>' + esc(p.j.o) : ''}<br>Saldo: <b>${p.s>0?'+':''}${p.s}</b> (${i+1}º jogo)`); };
+  capt.addEventListener('pointermove', move); capt.addEventListener('pointerdown', move);
+  capt.addEventListener('pointerleave', () => { esconde(); guia.setAttribute('opacity', 0); });
+}
+function gradeJG(id, k, pais){
+  const cnt = {}; JG.forEach(j => cnt[j[k]] = (cnt[j[k]] || 0) + 1);
+  const L = Object.entries(cnt).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt'));
+  $(id).innerHTML = `<div class="esc-grade"><span class="eg-rot">${flag(pais)}</span><div class="eg-lista">${L.map(([n,q]) =>
+    `<button class="escb" data-v="${esc(n)}" aria-pressed="false" title="${esc(n)} (${q} jogos)" aria-label="${esc(n)}">${escudo(n)}</button>`).join('')}</div></div>`;
+  $(id).querySelectorAll('.escb').forEach(b => b.onclick = () => { sJG[k] = sJG[k] === b.dataset.v ? '' : b.dataset.v; jogos(); });
+}
+function marcaEscJG(){
+  for (const k of ['br','ar']) { const vale = new Set(jgFiltro({...sJG, [k]: ''}).map(j => j[k]));
+    $(k === 'br' ? 'jgEscBr' : 'jgEscAr').querySelectorAll('.escb').forEach(b => { b.setAttribute('aria-pressed', sJG[k] === b.dataset.v); b.classList.toggle('apaga', !vale.has(b.dataset.v)); }); }
+}
+
+/* ---------- SECAS E SEQUÊNCIAS ---------- */
+function paisesBase(){
+  const ps = [...new Set(FIN.map(f => f.pc))];
+  const anos = p => FIN.filter(f => f.pc === p).map(f => f.a);
+  const cor = corPais;
+  const sec = ps.map(p => { const u = Math.max(...anos(p)); return {p, v: 2026 - u, u}; }).sort((a,b) => b.v - a.v);
+  $('secas').innerHTML = barras(sec.map(r => ({rot:`${flag(r.p)}<span>${PAISES[r.p]}</span>`, v: r.v, cor: cor(r.p), txt: r.v ? `${r.v}<small>desde ${r.u}</small>` : `0<small>campeão em 2026</small>`})), sec[0].v);
+  const seq = ps.map(p => { const A = anos(p); let best = 0, cur = 0, per = []; A.forEach((a,i) => { cur = i && A[i-1] === a - 1 ? cur + 1 : 1;
+      if (cur > best) { best = cur; per = [[a - cur + 1, a]]; } else if (cur === best) per.push([a - cur + 1, a]); });
+    return {p, v: best, per}; }).sort((a,b) => b.v - a.v || a.p.localeCompare(b.p));
+  $('seqs').innerHTML = barras(seq.map(r => ({rot:`${flag(r.p)}<span>${PAISES[r.p]}</span>`, v: r.v, cor: cor(r.p), txt: `${r.v}<small>${r.v>1 ? r.per.map(([a,b]) => a+'–'+String(b).slice(2)).join(', ') : ''}</small>`})), seq[0].v);
+  const tot = ps.map(p => ({p, v: anos(p).length, u: Math.max(...anos(p))})).sort((a,b) => b.v - a.v || b.u - a.u);
+  $('totais').innerHTML = barras(tot.map(r => ({rot:`${flag(r.p)}<span>${PAISES[r.p]}</span>`, v: r.v, cor: cor(r.p), txt: `${r.v}<small>último: ${r.u}</small>`})), tot[0].v);
+}
+
+/* ---------- JOGOS DO CAMPEÃO ---------- */
+const BLOCOS = [[1960,1961,'Só campeões nacionais'],[1962,1987,'Campeão anterior entra direto na semifinal'],[1988,1999,'Mata-mata desde as oitavas; o campeão entra nelas'],[2000,2016,'32 times; o campeão joga desde os grupos'],[2017,2026,'47 times, o ano todo; final única desde 2019']];
+function jogosCampeao(){
+  const box = $('jcGraf'), W = Math.max(320, box.clientWidth || 900), mob = W < 600, H = mob ? 240 : 300, ml = 30, mr = 10, mt = 30, mb = 28, ymax = 21;
+  const n = FIN.length, cw = (W - ml - mr) / n, X = i => ml + i * cw, Y = v => mt + (1 - v / ymax) * (H - mt - mb);
+  const defende = f => f.a >= 1962 && FIN[f.a - 1961].c === f.c;
+  let s = `<svg class="grafico" viewBox="0 0 ${W} ${H}" role="img" aria-label="Jogos do campeão em cada edição da Libertadores">`;
+  BLOCOS.forEach(([a0,a1],k) => { const x0 = X(a0-1960), x1 = X(a1-1960+1), L = FIN.filter(f => f.a >= a0 && f.a <= a1), med = L.reduce((t,f) => t + D.jc[f.a][0], 0) / L.length;
+    if (k % 2) s += `<rect x="${x0}" y="${mt-24}" width="${x1-x0}" height="${H-mt-mb+24}" fill="#F4F4F4"/>`;
+    s += `<line x1="${x0+1}" x2="${x1-1}" y1="${Y(med)}" y2="${Y(med)}" stroke="#400078" stroke-width="2" stroke-dasharray="5 3"/>`;
+    const rot = k ? `${a0}–${String(a1).slice(2)} · média ${med.toFixed(1).replace('.',',')}` : '60–61';
+    if (!mob || k) s += `<text x="${(x0+x1)/2}" y="${mt-10}" text-anchor="middle" font-size="${mob?10:12}" font-weight="700" fill="#400078">${mob && k ? med.toFixed(1).replace('.',',') : rot}</text>`; });
+  for (let v = 0; v <= 20; v += 5) s += `<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E3E3E3" stroke-width="${v?1:1.5}"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5C5C5C">${v}</text>`;
+  FIN.forEach((f,i) => { const v = D.jc[f.a][0], c = corPais(f.pc), d = defende(f);
+    s += `<rect class="jcb" data-i="${i}" x="${X(i)+cw*0.12}" y="${Y(v)}" width="${cw*0.76}" height="${Y(0)-Y(v)}" fill="${d ? '#fff' : c}" stroke="${c}" stroke-width="${d ? 1.8 : 0}"/>`; });
+  [1960,1970,1980,1990,2000,2010,2020].forEach(a => s += `<text x="${X(a-1960)+cw/2}" y="${H-8}" text-anchor="middle" font-size="11" fill="#5C5C5C">${a}</text>`);
+  s += `<rect id="capt4" x="${ml}" y="${mt}" width="${W-ml-mr}" height="${H-mt-mb}" fill="transparent"/></svg>`;
+  box.innerHTML = s;
+  const svg = box.querySelector('svg'), capt = box.querySelector('#capt4');
+  const move = e => { const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * W / r.width, i = Math.max(0, Math.min(n-1, Math.floor((px - ml) / cw))), f = FIN[i], j = D.jc[f.a];
+    box.querySelectorAll('.jcb').forEach(b => b.style.opacity = +b.dataset.i === i ? 1 : .45);
+    mostra(e, `<b>${f.a}</b> · ${esc(f.c)} (${PAISES[f.pc]})<br><b>${j[0]} jogos</b>: ${j[1]} vitórias, ${j[2]} empates, ${j[3]} derrotas${defende(f) ? `<br><i>Defendia o título${f.a <= 1987 ? ' e entrou direto na semifinal' : f.a <= 1999 ? ' e entrou nas oitavas' : ''}</i>` : ''}`); };
+  capt.addEventListener('pointermove', move); capt.addEventListener('pointerdown', move);
+  capt.addEventListener('pointerleave', () => { esconde(); box.querySelectorAll('.jcb').forEach(b => b.style.opacity = 1); });
+  $('jcBlocos').innerHTML = BLOCOS.map(([a0,a1,t]) => { const L = FIN.filter(f => f.a >= a0 && f.a <= a1), med = L.reduce((x,f) => x + D.jc[f.a][0], 0) / L.length, dd = L.filter(defende);
+    const mn = Math.min(...L.map(f => D.jc[f.a][0])), mx = Math.max(...L.map(f => D.jc[f.a][0]));
+    return `<div><b>${a0} a ${a1}</b>${t}<div class="n">${med.toFixed(1).replace('.',',')}</div>jogos em média (${mn} a ${mx})${a0 > 1961 ? `<br>${dd.length} de ${L.length} títulos de quem defendia a taça` : ''}${dd.length >= 3 ? ` (${(dd.reduce((x,f) => x + D.jc[f.a][0], 0) / dd.length).toFixed(1).replace('.',',')} jogos; os outros campeões, ${(L.filter(f => !defende(f)).reduce((x,f) => x + D.jc[f.a][0], 0) / (L.length - dd.length)).toFixed(1).replace('.',',')})` : ''}</div>`; }).join('');
+}
+
+/* ---------- CLUBES ---------- */
+const sCl = {p:''};
+function clubes(){
+  const c = {}; FIN.forEach(f => { (c[f.c] = c[f.c] || {p:f.pc, a:[]}).a.push(f.a); });
+  let L = Object.entries(c).map(([n,r]) => ({n, p:r.p, a:r.a})).filter(r => !sCl.p || (sCl.p === 'OUT' ? !['BRA','ARG'].includes(r.p) : r.p === sCl.p));
+  L.sort((x,y) => y.a.length - x.a.length || Math.max(...y.a) - Math.max(...x.a));
+  const mx = Math.max(...L.map(r => r.a.length));
+  $('clubesBar').innerHTML = barras(L.map(r => ({rot:`${escudo(r.n)}<span>${esc(r.n)}</span>`, v: r.a.length, cor: corPais(r.p),
+    txt: `${r.a.length}<small>${r.a.join(', ')}</small>`})), mx);
+}
+function cards8(){
+  $('cards8').innerHTML = FIN.filter(f => f.a >= 2019).map(f => `<div class="c8${FP.has(f.c)?' fp':''}"><div class="ano">${f.a}</div>
+    <div class="camp">${escudo(f.c)}<span>${esc(f.c)}</span></div><div class="vice">vice: ${escudo(f.v)} ${esc(f.v)}</div></div>`).join('');
+  compFP('fpComp');
+}
+function tecnicos(){
+  $('tecs').innerHTML = D.tecnicos.map(([n,p,t]) => `<div class="tec${p==='POR'?' dest':''}"><div class="nm"><b>${n}</b><span>${flag(p)}${PAISES[p]}</span></div><div class="q${p==='POR'?' croxo':''}">${t.length}</div>
+    <div class="tit">${t.map(([a,c]) => `<span>${escudo(c)}<b>${a}</b></span>`).join('')}</div></div>`).join('');
+  $('abel').innerHTML = D.abel.map(([a,f,c,d]) => `<div class="ab"><b>${a}</b><span class="fase f-${f}">${f}</span><span class="x">x</span>${escudo(c)}<span class="dt">${esc(d)}</span></div>`).join('');
+}
+
+/* ---------- RANKING BRASILEIRO (Julio Cesar Cardoso) ---------- */
+const RB = {
+  pontos: {rot:'Pontos', d:[['Palmeiras',512],['Flamengo',393],['Grêmio',380],['São Paulo',371],['Cruzeiro',329],['Santos',281],['Internacional',273],['Corinthians',260],['Atlético-MG',233],['Fluminense',181]],
+    nota:'Vitória valendo 3 pontos em todas as edições, inclusive antes de 1995. O Flamengo inclui o W.O. sobre o Atlético-MG (1981) e o jogo abandonado contra o Independiente Medellín (2026).', res:'+119 pontos de vantagem do Palmeiras sobre o 2º, o Flamengo'},
+  vitorias: {rot:'Vitórias', d:[['Palmeiras',153],['Flamengo',116],['Grêmio',112],['São Paulo',105],['Cruzeiro',98],['Santos',83],['Internacional',76],['Corinthians',74],['Atlético-MG',64],['Fluminense',52]],
+    nota:'', res:'+37 vitórias do Palmeiras sobre o 2º, o Flamengo'},
+  gols: {rot:'Gols', d:[['Palmeiras',516],['Flamengo',372],['São Paulo',331],['Grêmio',328],['Cruzeiro',317],['Santos',287],['Corinthians',239],['Internacional',233],['Atlético-MG',207],['Fluminense',150]],
+    nota:'Saldo do Palmeiras: +253, também o maior.', res:'+144 gols do Palmeiras sobre o 2º, o Flamengo'},
+  part: {rot:'Participações', d:[['Palmeiras',26],['São Paulo',23],['Grêmio',22],['Flamengo',22],['Corinthians',19],['Cruzeiro',18],['Santos',16],['Internacional',16],['Atlético-MG',14],['Fluminense',11]],
+    nota:'Empatados dividem a posição.', res:'26 edições do Palmeiras, de 1961 a 2026; o São Paulo tem 23'},
+  finais: {rot:'Finais', d:[['Palmeiras',8,4],['São Paulo',6,3],['Flamengo',5,4],['Grêmio',5,3],['Santos',5,3],['Cruzeiro',4,2],['Internacional',3,2]],
+    nota:'Parte escura: títulos; parte clara: vices. Clubes com 3 finais ou mais. Palmeiras: 4 títulos (1999, 2020, 2021, 2026) e 4 vices (1961, 1968, 2000, 2025).', res:'Palmeiras: 8 finais, recorde brasileiro'},
+  titulos: {rot:'Títulos', d:[['Flamengo',4],['Palmeiras',4],['Grêmio',3],['Santos',3],['São Paulo',3],['Cruzeiro',2],['Internacional',2],['Atlético-MG',1],['Botafogo',1],['Corinthians',1],['Fluminense',1],['Vasco',1]],
+    nota:'Flamengo: 1981, 2019, 2022 e 2025. Palmeiras: 1999, 2020, 2021 e 2026.', res:'O único ranking que o Palmeiras divide: 4 títulos, como o Flamengo'}};
+const sRB = {k:'pontos'};
+const LID = [['Participações',['São Paulo'],18,['Palmeiras'],26],['Jogos',['São Paulo'],181,['Palmeiras'],268],['Pontos',['São Paulo'],312,['Palmeiras'],512],
+  ['Vitórias',['São Paulo'],90,['Palmeiras'],153],['Gols marcados',['Palmeiras'],287,['Palmeiras'],516],['Semifinais',['São Paulo'],10,['Palmeiras'],13],
+  ['Finais',['São Paulo'],6,['Palmeiras'],8],['Títulos',['São Paulo','Santos','Grêmio'],3,['Flamengo','Palmeiras'],4]];
+function lideres(){
+  $('lideres').innerHTML = '<div class="cab"></div><div class="c cab">ATÉ 2017</div><div class="h cab">HOJE</div>' + LID.map(([r,a,va,h,vh]) =>
+    `<div class="rot">${r}</div><div class="c" title="${a.join(', ')}"><span class="es">${a.map(n => escudo(n)).join('')}</span><b>${va}</b></div><div class="h" title="${h.join(', ')}"><span class="es">${h.map(n => escudo(n)).join('')}</span><b>${vh}</b></div>`).join('');
+}
+function rankingBR(){
+  const R = RB[sRB.k], mx = R.d[0][1];
+  $('rbResumo').innerHTML = `<span><b>${R.res}</b></span>`;
+  $('rbBarras').innerHTML = R.d.map(([n,v,t]) => { const pal = n === 'Palmeiras', w = Math.max(0.6, 66 * v / mx), cor = pal ? '#400078' : '#9E9E9E';
+    const fill = t == null ? `<i style="width:${w}%;background:${cor}"></i>` :
+      `<i style="width:${w * t / v}%;background:${cor}"></i><i style="left:${w * t / v}%;width:${w * (v - t) / v}%;background:${pal ? '#B392D1' : '#D6D6D6'}"></i>`;
+    return `<div class="hb"><div class="rot">${escudo(n)}<span>${esc(n)}</span></div><div class="tr">${fill}<span style="--w:${w}%;color:${pal ? '#400078' : 'var(--texto)'}">${v}${t != null ? `<small>${t} título${t>1?'s':''} · ${v - t} vice${v-t>1?'s':''}</small>` : ''}</span></div></div>`; }).join('');
+  $('rbNota').textContent = R.nota;
+}
+
+/* ---------- abas ---------- */
+const FEITO = {};
+const DESENHA = {placar(){ linha(); eras(); funil(); }, finais, matas, jogos, paises(){ paisesBase(); jogosCampeao(); }, clubes(){ cards8(); clubes(); tecnicos(); }, brasileiros(){ rankingBR(); lideres(); }};
+function abre(t){
+  document.querySelectorAll('#abas button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  Object.keys(DESENHA).forEach(s => $(s).classList.toggle('hide', s !== t));
+  DESENHA[t](); FEITO[t] = 1; esconde();
+  try { history.replaceState(null, '', '#' + t); } catch(e) {}
+}
+
+$('marca').src = D.marca; if (D.liberta) { $('liberta').src = D.liberta; $('liberta').hidden = false; }
+document.querySelectorAll('[data-flag]').forEach(e => e.innerHTML = flag(e.dataset.flag)); kpis();
+chips('eraChips', ERAS.map((e,i) => [String(i), e[0]]), sEra, 'e', eras);
+chips('finChips', Object.entries(FILT_FIN).map(([k,[t]]) => [k, t]), sFin, 'k', finais);
+opcoes('finEra', ERAS.map((e,i) => [String(i), i ? e[0] : 'Todos os anos'])); $('finEra').onchange = e => { sFin.e = e.target.value; finais(); };
+chips('mmChips', [['','Todos'],['fp',`${escudo('Flamengo')}${escudo('Palmeiras')}`],['out','Outros brasileiros']], sMM, 'k', matas);
+document.querySelector('#mmChips [data-v="fp"]').setAttribute('aria-label','Só Flamengo e Palmeiras');
+opcoes('mmEra', ERAS.map((e,i) => [String(i), i ? e[0] : 'Todos os anos'])); $('mmEra').onchange = e => { sMM.e = e.target.value; matas(); };
+const FASES = ['Preliminar','1ª fase','Repescagem','Oitavas','Quartas','Semifinal','Final'].filter(f => MM.some(m => m.f === f));
+opcoes('mmFase', [['','Todas as fases'], ...FASES.map(f => [f,f])]); $('mmFase').onchange = e => { sMM.f = e.target.value; matas(); };
+const conta = k => Object.entries(MM.reduce((o,m) => (o[m[k]] = (o[m[k]]||0) + 1, o), {})).sort((a,b) => a[0].localeCompare(b[0], 'pt'));
+function gradeEsc(id, k, pais){
+  const L = conta(k).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt'));
+  $(id).innerHTML = `<div class="esc-grade"><span class="eg-rot">${flag(pais)}</span><div class="eg-lista">${L.map(([n,q]) =>
+    `<button class="escb" data-v="${esc(n)}" aria-pressed="false" title="${esc(n)} (${q})" aria-label="${esc(n)}">${escudo(n)}</button>`).join('')}</div></div>`;
+  $(id).querySelectorAll('.escb').forEach(b => b.onclick = () => { sMM[k] = sMM[k] === b.dataset.v ? '' : b.dataset.v; matas(); });
+}
+function marcaEsc(){
+  for (const k of ['br','ar']) {
+    const outro = {...sMM, [k]: ''}, [,a0,a1] = ERAS[+outro.e];
+    const vale = new Set(MM.filter(m => m.a >= a0 && m.a <= a1 && (!outro.f || m.f === outro.f) && (!outro.br || m.br === outro.br) && (!outro.ar || m.ar === outro.ar)
+      && (outro.k === '' || (outro.k === 'fp' ? FP.has(m.br) : !FP.has(m.br)))).map(m => m[k]));
+    $(k === 'br' ? 'mmEscBr' : 'mmEscAr').querySelectorAll('.escb').forEach(b => { b.setAttribute('aria-pressed', sMM[k] === b.dataset.v); b.classList.toggle('apaga', !vale.has(b.dataset.v)); });
+  }
+}
+gradeEsc('mmEscBr', 'br', 'BRA'); gradeEsc('mmEscAr', 'ar', 'ARG');
+chips('jgChips', [['','Todos'],['fp',`${escudo('Flamengo')}${escudo('Palmeiras')}`],['out','Outros brasileiros']], sJG, 'k', jogos);
+document.querySelector('#jgChips [data-v="fp"]').setAttribute('aria-label','Só Flamengo e Palmeiras');
+opcoes('jgEra', ERAS.map((e,i) => [String(i), i ? e[0] : 'Todos os anos'])); $('jgEra').onchange = e => { sJG.e = e.target.value; jogos(); };
+const FASES_JG = ['Fase de grupos','Semifinal (grupo)','Preliminar','Repescagem','1ª fase','Oitavas','Quartas','Semifinal','Final','Final (desempate)'].filter(f => JG.some(j => j.f === f));
+opcoes('jgFase', [['','Todas as fases'], ...FASES_JG.map(f => [f,f])]); $('jgFase').onchange = e => { sJG.f = e.target.value; jogos(); };
+opcoes('jgMando', [['','Qualquer mando'],['br','Brasileiro em casa'],['ar','Argentino em casa'],['n','Campo neutro']]); $('jgMando').onchange = e => { sJG.m = e.target.value; jogos(); };
+gradeJG('jgEscBr', 'br', 'BRA'); gradeJG('jgEscAr', 'ar', 'ARG');
+chips('rbChips', Object.entries(RB).map(([k,r]) => [k, r.rot]), sRB, 'k', rankingBR);
+chips('clChips', [['','Todos'],['BRA',flag('BRA')],['ARG',flag('ARG')],['OUT','Outros países']], sCl, 'p', clubes);
+carrascos();
+document.querySelectorAll('#abas button').forEach(b => b.onclick = () => abre(b.dataset.t));
+const ini0 = (location.hash || '').slice(1); abre(DESENHA[ini0] ? ini0 : 'placar');
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const t = document.querySelector('#abas button[aria-selected="true"]').dataset.t; if (t === 'placar') linha(); if (t === 'matas') matas(); if (t === 'jogos') jogos(); if (t === 'paises') jogosCampeao(); }, 150); });
+</script>
+</body>
+</html>

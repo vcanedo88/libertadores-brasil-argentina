@@ -1,0 +1,1032 @@
+"""Artes do vídeo Brasil passa a Argentina na Libertadores (28/11/2026)."""
+from estilo import *
+from dados import *
+
+FONTE = "Fonte: Conmebol."
+AZUL_AR, AZUL_URU = "#2F80C9", "#0E2F66"
+COR = {"BRA": VERDE_ESCURO, "ARG": AZUL_AR, "URU": AZUL_URU}
+NOME = {"BRA": "Brasil", "ARG": "Argentina", "URU": "Uruguai"}
+
+
+_moldura = moldura
+
+
+def moldura(fig, *args, logo=True, **kw):
+    """Moldura do canal com o logo da Libertadores no canto superior direito."""
+    if logo:
+        kw.setdefault("limite", W - 2 * M - kw.get("dx", 0) - 140)
+        imagem(fig, "Libertadores", W - M - 58, M + 46, 92, maxw=116)
+    _moldura(fig, *args, **kw)
+
+
+def moldura_sem_logo(fig, *args, **kw):
+    moldura(fig, *args, logo=False, **kw)
+
+
+def pill(fig, xc, yc, s, cor, cor_txt="white", px=20, w=None):
+    t = texto(fig, xc, yc, s, px, peso="bold", cor=cor_txt, ha="center", va="center_baseline")
+    tw = w or largura(fig, t) + 28
+    caixa(fig, xc - tw / 2, yc - 17, xc + tw / 2, yc + 17, cor=cor, raio=17, z=3)
+    t.set_zorder(8)
+
+
+# ------------------------------------------------------------------ 01
+def a01():
+    fig = novo()
+    moldura(fig, [("O Brasil passa a Argentina ", TEXTO), ("62 anos depois", ROXO)],
+            "Títulos da Libertadores acumulados por país, 1960 a 2026",
+            notas=["1 campeão direto na semi (1962–87) · 2 mata-mata, campeão nas oitavas (1988) · 3 Telê (1992)",
+                   "4 mexicanos (1998) · 5 campeão nos grupos (2000) · 6 47 times (2017) · 7 final única (2019)"],
+            fonte=FONTE)
+    b = fig._base
+    x0, x1, y0, y1 = 150, 1090, 290, 860   # área do gráfico
+    X = lambda a: x0 + (a - 1960) * (x1 - x0) / (2027 - 1960)
+    Y = lambda n: y1 - n * (y1 - y0) / 28
+    # faixas de era
+    caixa(fig, X(1962), y0 - 6, X(1988), y1, cor=FUNDO_SUTIL, raio=0, z=0)
+    caixa(fig, X(2017), y0 - 6, X(2027), y1, cor="#E8F8EC", raio=0, z=0)
+    texto(fig, X(1962) + 14, y0 + 30, "campeão entrava na semifinal", 18, peso="bold", cor=TEXTO_2)
+    texto(fig, X(2022), y1 - 14, "ano todo", 18, peso="bold", cor=VERDE_ESCURO, ha="center", va="bottom")
+    # grade
+    for n in range(0, 29, 5):
+        linha(fig, [x0, x1], [Y(n), Y(n)], cor=LINHA, lw=1, z=0.5)
+        texto(fig, x0 - 16, Y(n), str(n), 20, cor=TEXTO_2, ha="right", va="center_baseline")
+    for a in range(1960, 2027, 10):
+        texto(fig, X(a), y1 + 16, str(a), 20, cor=TEXTO_2, ha="center")
+        linha(fig, [X(a), X(a)], [y1, y1 + 8], cor=CINZA, lw=1.5)
+    # séries (degraus)
+    ac = acumulado()
+    for p, lw in (("URU", 3.5), ("ARG", 5), ("BRA", 6.5)):
+        xs, ys = [X(1960)], [Y(0)]
+        for a, c in ac:
+            xs += [X(a), X(a)]; ys += [ys[-1], Y(c[p])]
+        xs.append(X(2027)); ys.append(ys[-1])
+        b.plot(xs, ys, color=COR[p], lw=lw, zorder=4 if p != "BRA" else 5, solid_joinstyle="miter")
+    # marcos
+    def marco(a, n, txt, dx, dy, cor=TEXTO, ha="left"):
+        b.add_patch(Circle((X(a + 0.5), Y(n)), 9, fc="white", ec=cor, lw=3, zorder=7))
+        t = texto(fig, X(a + 0.5) + dx, Y(n) + dy, txt, 20, peso="bold", cor=cor, ha=ha, va="center_baseline")
+        t.set_bbox(dict(fc="white", ec="none", pad=2)); t.set_zorder(9)
+    marco(1963, 2, "1963: Brasil 2 x 0", -6, -60, cor=VERDE_ESCURO, ha="left")
+    # maior vantagem argentina (10, de 1986 a 1991) e 2009 (9)
+    def vao(a, txt, lado):
+        n_ar, n_br = dict(ac)[a]["ARG"], dict(ac)[a]["BRA"]
+        xg = X(a + 0.5)
+        b.plot([xg, xg], [Y(n_ar) + 6, Y(n_br) - 6], color=TEXTO, lw=2, zorder=6)
+        for yy in (Y(n_ar) + 6, Y(n_br) - 6):
+            b.plot([xg - 7, xg + 7], [yy, yy], color=TEXTO, lw=2, zorder=6)
+        t = texto(fig, xg + (12 if lado else -12), (Y(n_ar) + Y(n_br)) / 2, txt, 20, peso="bold",
+                  ha="left" if lado else "right", va="center_baseline")
+        t.set_bbox(dict(fc="white", ec="none", pad=2)); t.set_zorder(9)
+    ac_ = acumulado()
+    marco(2018, 25, "2018: 25 x 18", -16, -30, ha="right")
+    vao(1989, "10 de vantagem\n(15 x 5)", True)
+    vao(2009, "9 em 2009\n(22 x 13)", False)
+    # marcos de regulamento (como na página)
+    for i, a_ in enumerate((1962, 1988, 1992, 1998, 2000, 2017, 2019), 1):
+        xm = X(a_ + 0.5)
+        b.plot([xm, xm], [y0 + 22, y1], color=ROXO, lw=1.2, ls=(0, (2, 3)), alpha=.55, zorder=3)
+        b.add_patch(Circle((xm, y0 + 8), 12, fc=ROXO, ec="white", lw=1.5, zorder=9))
+        texto(fig, xm, y0 + 8, str(i), 15, peso="bold", cor="white", ha="center", va="center_baseline", zorder=10)
+    # 2026
+    b.add_patch(Circle((X(2026.5), Y(26)), 13, fc=VERDE_ESCURO, ec="white", lw=3, zorder=8))
+    # rótulos finais
+    for p, n, dy in (("BRA", 26, -24), ("ARG", 25, 22), ("URU", 8, 0)):
+        yc = Y(n) + dy
+        bandeira(fig, p, x1 + 52, yc, h=26)
+        texto(fig, x1 + 86, yc, f"{NOME[p]} ", 22, peso="bold", cor=COR[p], va="center_baseline")
+        texto(fig, W - M, yc, str(n), 30, peso="bold", cor=COR[p], ha="right", va="center_baseline")
+    return salvar(fig, "01_linha_do_tempo_br_ar.png")
+
+
+
+def quadrados(fig, x, y, n, cor, lado=30, gap=6, por_linha=5):
+    for i in range(n):
+        r, c = divmod(i, por_linha)
+        caixa(fig, x + c * (lado + gap), y + r * (lado + gap), x + c * (lado + gap) + lado,
+              y + r * (lado + gap) + lado, cor=cor, raio=5, z=3)
+
+
+# ------------------------------------------------------------------ 02
+DECADAS = [(1960, 1969, "Anos 1960"), (1970, 1979, "Anos 1970"), (1980, 1989, "Anos 1980"), (1990, 1999, "Anos 1990"),
+           (2000, 2009, "Anos 2000"), (2010, 2019, "Anos 2010"), (2020, 2026, "Anos 2020")]
+
+
+def a02():
+    fig = novo()
+    moldura(fig, [("Década a década: ", TEXTO), ("7 x 0 nos anos 2020", ROXO)],
+            "Títulos da Libertadores por década: Brasil x Argentina",
+            notas=["Anos 2020: 7 edições (2020 a 2026). Os outros títulos são de Uruguai, Paraguai, Colômbia, Chile e Equador."],
+            fonte=FONTE)
+    b = fig._base
+    x0, x1, yb, yt = M + 40, W - M, 830, 330
+    cw = (x1 - x0) / 7
+    Y = lambda n: yb - n * (yb - yt) / 8
+    for n in (0, 2, 4, 6, 8):
+        linha(fig, [x0, x1], [Y(n), Y(n)], cor=LINHA, lw=1, z=0.5)
+        texto(fig, x0 - 14, Y(n), str(n), 18, cor=TEXTO_2, ha="right", va="center_baseline")
+    for i, (a0, a1, rot) in enumerate(DECADAS):
+        s_ = [CAMPEAO[y] for y in range(a0, a1 + 1)]
+        br, ar = s_.count("BRA"), s_.count("ARG")
+        xc = x0 + (i + .5) * cw
+        if i == 6:
+            caixa(fig, x0 + i * cw + 6, yt - 60, x0 + (i + 1) * cw - 6, yb + 80, cor="#E8F8EC", raio=10, z=0)
+        for k, (p, n) in enumerate((("BRA", br), ("ARG", ar))):
+            bx = xc - 46 + k * 48
+            if n:
+                caixa(fig, bx, Y(n), bx + 42, yb, cor=COR[p], raio=4, z=3)
+            texto(fig, bx + 21, Y(n) - 10, str(n), 30, peso="bold", cor=COR[p], ha="center", va="bottom")
+        venc = "BRA" if br > ar else "ARG" if ar > br else None
+        texto(fig, xc, yb + 22, rot, 21, peso="bold", ha="center")
+        if venc:
+            bandeira(fig, venc, xc, yb + 70, h=24)
+    lx = M + 40
+    for k, p in enumerate(("BRA", "ARG")):
+        caixa(fig, lx + k * 180, 268, lx + k * 180 + 22, 290, cor=COR[p], raio=4)
+        texto(fig, lx + k * 180 + 32, 279, NOME[p], 20, peso="bold", va="center_baseline")
+    texto(fig, lx + 380, 279, "bandeira: quem ganhou mais na década", 18, cor=TEXTO_2, va="center_baseline")
+    return salvar(fig, "02_titulos_por_decada.png")
+
+
+# ------------------------------------------------------------------ 03
+def faixa(fig, y, anos, pais, rot, periodo):
+    bw, gap = 114, 12
+    bandeira(fig, pais, M + 24, y - 40, h=30)
+    texto(fig, M + 58, y - 40, rot, 30, peso="bold", va="center_baseline")
+    texto(fig, M + 58 + 190, y - 40, periodo, 24, cor=TEXTO_2, va="center_baseline")
+    total = 0
+    for i, a in enumerate(anos):
+        x = M + i * (bw + gap)
+        clube = [c for (aa, p, c, *_) in FINAIS if aa == a][0]
+        ok = CAMPEAO[a] == pais; total += ok
+        caixa(fig, x, y, x + bw, y + 48, cor=COR[pais] if ok else FUNDO_SUTIL, raio=10, z=2)
+        cor_t = "white" if ok else TEXTO_2
+        texto(fig, x + bw / 2, y + 25, str(a), 24, peso="bold", cor=cor_t, ha="center", va="center_baseline")
+        imagem(fig, clube, x + bw / 2, y + 92, 56, maxw=56, alpha=1 if ok else 0.35)
+    texto(fig, W - M, y - 40, f"{total} de 10", 40, peso="bold", cor=COR[pais], ha="right", va="center_baseline")
+    return total
+
+
+def a03():
+    fig = novo()
+    moldura(fig, [("Nem a Argentina dominou ", TEXTO), ("assim", ROXO)],
+            "Melhor sequência de 10 edições da Libertadores de cada país",
+            notas=["A Argentina também fez 8 em 10 de 1969 a 1978. Até 1987, valia o atalho do campeão,",
+                   "e clubes brasileiros não disputaram 1966, 1969 e 1970."],
+            fonte=FONTE)
+    faixa(fig, 340, list(range(2017, 2027)), "BRA", "Brasil", "2017 a 2026")
+    faixa(fig, 580, list(range(1966, 1976)), "ARG", "Argentina", "1966 a 1975")
+    caixa(fig, M, 740, W - M, 870, cor="white", borda=ROXO, lw=2.5)
+    texto(fig, M + 36, 788, "Os 9 títulos brasileiros vieram de 5 clubes diferentes.", 28, peso="bold", va="center_baseline")
+    texto(fig, M + 36, 832, "Os 8 argentinos de 1966 a 1975, de 3: Racing, Estudiantes e Independiente.", 24, cor=TEXTO_2, va="center_baseline")
+    return salvar(fig, "03_janela_de_10.png")
+
+
+# ------------------------------------------------------------------ 04
+def barra_finais(fig, x, y, larg, pais, t, v):
+    tot = t + v
+    caixa(fig, x, y, x + larg * t / tot, y + 54, cor=COR[pais], raio=8, z=3)
+    caixa(fig, x + larg * t / tot + 4, y, x + larg, y + 54, cor=CINZA, raio=8, z=3)
+    texto(fig, x + 16, y + 27, f"{t} títulos", 22, peso="bold", cor="white", va="center_baseline", zorder=8)
+    texto(fig, x + larg - 16, y + 27, f"{v} vices", 20, peso="bold", cor=TEXTO, ha="right", va="center_baseline", zorder=8)
+    texto(fig, x + larg + 24, y + 27, f"{round(100 * t / tot)}%", 40, peso="bold", cor=COR[pais], va="center_baseline")
+
+
+def a04():
+    fig = novo()
+    moldura(fig, [("O argentino decidia melhor. ", TEXTO), ("Decidia.", ROXO)],
+            "Títulos e vices em finais da Libertadores, por era",
+            notas=["De 1988 a 2026, sem as finais entre clubes do mesmo país (7 do Brasil e 1 da Argentina), em que o",
+                   "vice daquele país é garantido. Percentual: títulos sobre finais disputadas."],
+            fonte=FONTE)
+    blocos = [(1960, 1987, False, "1960 a 1987", "o campeão entrava na semifinal"),
+              (1988, 2026, True, "1988 a 2026", "contra clubes de outros países")]
+    for k, (a0, a1, sem, rot, sub) in enumerate(blocos):
+        y = 280 + k * 300
+        texto(fig, M, y, rot, 34, peso="bold")
+        texto(fig, M + 230, y + 8, sub, 24, cor=TEXTO_2)
+        ordem = ("ARG", "BRA") if k == 0 else ("BRA", "ARG")
+        for j, p in enumerate(ordem):
+            t, v = finais_stats(p, a0, a1, sem)
+            yy = y + 74 + j * 86
+            bandeira(fig, p, M + 24, yy + 27, h=30)
+            texto(fig, M + 60, yy + 27, NOME[p], 24, peso="bold", va="center_baseline")
+            barra_finais(fig, M + 230, yy, 820, p, t, v)
+    return salvar(fig, "04_quem_decide_melhor.png")
+
+
+# ------------------------------------------------------------------ 05
+def a05():
+    fig = novo()
+    h2h = [(a, pc, cc, cv) for a, pc, cc, pv, cv in FINAIS if {pc, pv} == {"ARG", "BRA"}]
+    ar = sum(p == "ARG" for _, p, _, _ in h2h); br = len(h2h) - ar
+    moldura(fig, [("Desde 2012, ", TEXTO), ("5 x 0", ROXO), (" para o Brasil", TEXTO)],
+            f"Todas as finais da Libertadores entre clubes do Brasil e da Argentina",
+            notas=["O último argentino a vencer um brasileiro numa final foi o Estudiantes, contra o Cruzeiro, em 2009."],
+            fonte=FONTE)
+    col = [h2h[:9], h2h[9:]]
+    for c, lista in enumerate(col):
+        x0 = M + c * 640
+        for i, (a, p, camp, vice) in enumerate(lista):
+            y = 304 + i * 64
+            recente = a >= 2012
+            if recente:
+                caixa(fig, x0 - 14, y - 29, x0 + 610, y + 29, cor="#E8F8EC", raio=8, z=0)
+            texto(fig, x0, y, str(a), 26, peso="bold", cor=VERDE_ESCURO if recente else TEXTO, va="center_baseline")
+            bandeira(fig, p, x0 + 106, y, h=24)
+            imagem(fig, camp, x0 + 158, y - 2, 38, maxw=38)
+            t = texto(fig, x0 + 186, y, camp, 24, peso="bold", va="center_baseline")
+            xv = x0 + 186 + largura(fig, t) + 14
+            texto(fig, xv, y, "x", 20, cor=TEXTO_2, va="center_baseline")
+            imagem(fig, vice, xv + 36, y - 2, 30, maxw=30, alpha=0.7)
+            texto(fig, xv + 58, y, vice, 22, cor=TEXTO_2, va="center_baseline")
+    for c in range(2):
+        texto(fig, M + c * 640 + 186, 264, "campeão  x  vice", 18, peso="bold", cor=TEXTO_2, va="center_baseline")
+    yb = 304 + 8 * 64 - 28
+    caixa(fig, M + 626, yb, W - M, yb + 92, cor="white", borda=LINHA, lw=2, raio=12)
+    bandeira(fig, "ARG", M + 680, yb + 46, h=28)
+    texto(fig, M + 714, yb + 46, f"Argentina {ar}", 30, peso="bold", cor=AZUL_AR, va="center_baseline")
+    texto(fig, W - M - 140, yb + 46, f"{br} Brasil", 30, peso="bold", cor=VERDE_ESCURO, ha="right", va="center_baseline")
+    bandeira(fig, "BRA", W - M - 70, yb + 46, h=28)
+    return salvar(fig, "05_finais_br_x_ar.png")
+
+
+# ------------------------------------------------------------------ 06
+def a06():
+    fig = novo()
+    moldura(fig, [("Mesmo estádio, ", TEXTO), ("58 anos depois", ROXO)],
+            "Palmeiras e Estudiantes nas finais da Libertadores de 1968 e 2026",
+            notas=["Em 1968, o saldo de gols não desempatava: uma vitória para cada lado levou a um terceiro jogo."],
+            fonte="Fonte: Conmebol e Estádio Centenário.")
+    gap = 32; cw = (W - 2 * M - gap) / 2
+    cards = [("1968", "três jogos", [("2/5", "La Plata", "Estudiantes", 2, 1, "Palmeiras"),
+                                     ("7/5", "Pacaembu", "Palmeiras", 3, 1, "Estudiantes"),
+                                     ("16/5", "Centenário", "Palmeiras", 0, 2, "Estudiantes")], "Estudiantes"),
+             ("2026", "jogo único", [("28/11", "Centenário", "Palmeiras", 1, 0, "Estudiantes")], "Palmeiras")]
+    for k, (ano, sub, jogos, camp) in enumerate(cards):
+        x0 = M + k * (cw + gap); x1 = x0 + cw
+        caixa(fig, x0, 262, x1, 880, cor=FUNDO_SUTIL)
+        texto(fig, x0 + 32, 292, ano, 60, peso="bold", cor=ROXO if k else TEXTO)
+        texto(fig, x0 + 200, 330, sub, 24, cor=TEXTO_2, va="center_baseline")
+        for i, (data, est, m, gm, gv, v) in enumerate(jogos):
+            y = 440 + i * 120 if k == 0 else 680
+            cen = est == "Centenário"
+            if cen:
+                caixa(fig, x0 + 16, y - 52, x1 - 16, y + 60, cor="white", borda=ROXO, lw=2, raio=12, z=1)
+            texto(fig, x0 + 36, y - 30, f"{data} · {est}", 20, peso="bold" if cen else "normal",
+                  cor=ROXO if cen else TEXTO_2, va="center_baseline")
+            xm = x0 + cw / 2
+            imagem(fig, m, xm - 140, y + 20, 56, maxw=56)
+            texto(fig, xm, y + 20, f"{gm} x {gv}", 40, peso="bold", ha="center", va="center_baseline")
+            imagem(fig, v, xm + 140, y + 20, 56, maxw=56)
+        texto(fig, x0 + 32, 836, "Campeão:", 24, cor=TEXTO_2, va="center_baseline")
+        imagem(fig, camp, x0 + 208, 828, 44, maxw=44)
+        texto(fig, x0 + 244, 836, camp, 26, peso="bold", va="center_baseline")
+        if k == 1:
+            for j, (num, txt) in enumerate((("4º", "título do Palmeiras"), ("8º", "título brasileiro seguido"))):
+                yy = 440 + j * 80
+                texto(fig, x0 + 32, yy, num, 44, peso="bold", cor=VERDE_ESCURO, va="center_baseline")
+                texto(fig, x0 + 120, yy, txt, 26, va="center_baseline")
+    return salvar(fig, "06_1968_x_2026.png")
+
+
+# ------------------------------------------------------------------ 07
+TECNICOS = [("Carlos Bianchi", "ARG", [(1994, "Vélez"), (2000, "Boca"), (2001, "Boca"), (2003, "Boca")]),
+            ("Osvaldo Zubeldía", "ARG", [(1968, "Estudiantes"), (1969, "Estudiantes"), (1970, "Estudiantes")]),
+            ("Abel Ferreira", "POR", [(2020, "Palmeiras"), (2021, "Palmeiras"), (2026, "Palmeiras")])]
+
+
+def a07():
+    fig = novo()
+    moldura(fig, [("Abel iguala ", TEXTO), ("Zubeldía", ROXO)],
+            "Técnicos com mais títulos da Libertadores",
+            notas=["Zubeldía era o técnico do Estudiantes que venceu o Palmeiras na final de 1968.",
+                   "Nos 8 títulos brasileiros seguidos: 5 com técnico português e 3 com brasileiro."],
+            fonte="Fonte: Conmebol e RSSSF.")
+    for i, (nome, pais, tit) in enumerate(TECNICOS):
+        y = 300 + i * 190
+        abel = nome.startswith("Abel")
+        caixa(fig, M, y, W - M, y + 160, cor="#E8F8EC" if abel else FUNDO_SUTIL)
+        texto(fig, M + 36, y + 58, nome, 34, peso="bold", va="center_baseline", cor=VERDE_ESCURO if abel else TEXTO)
+        bandeira(fig, pais, M + 52, y + 99, h=22)
+        texto(fig, M + 80, y + 106, "Argentina" if pais == "ARG" else "Portugal", 22, cor=TEXTO_2, va="center_baseline")
+        texto(fig, M + 470, y + 80, str(len(tit)), 80, peso="bold", ha="center", va="center_baseline",
+              cor=VERDE_ESCURO if abel else TEXTO)
+        for j, (ano, clube) in enumerate(tit):
+            x = M + 580 + j * 165
+            caixa(fig, x, y + 26, x + 150, y + 134, cor="white", borda=LINHA, lw=2, raio=10, z=2)
+            texto(fig, x + 75, y + 56, str(ano), 26, peso="bold", ha="center", va="center_baseline")
+            imagem(fig, clube, x + 75, y + 98, 42, maxw=42)
+    return salvar(fig, "07_tecnicos_mais_titulos.png")
+
+
+PAISES = {"BRA": "Brasil", "ARG": "Argentina", "URU": "Uruguai", "COL": "Colômbia", "PAR": "Paraguai",
+          "ECU": "Equador", "CHI": "Chile"}
+
+
+# ------------------------------------------------------------------ 08
+def a08():
+    fig = novo()
+    moldura(fig, [("8 edições sem título: ", TEXTO), ("recorde da Argentina", ROXO)],
+            "Edições seguidas sem campeão na Libertadores, por país",
+            notas=["A seca mais longa da Argentina até aqui tinha sido de 7 edições, de 1987 a 1993."],
+            fonte=FONTE)
+    dados = []
+    for p in PAISES:
+        anos = [a for a, pc, *_ in FINAIS if pc == p]
+        ult = max(anos); clube = [c for a, pc, c, *_ in FINAIS if a == ult][0]
+        dados.append((2026 - ult, p, len(anos), ult, clube))
+    dados.sort(key=lambda d: -d[0])
+    xb, xmax = 640, W - M - 70
+    for i, (seca, p, n, ult, clube) in enumerate(dados):
+        y = 300 + i * 84
+        arg = p == "ARG"
+        if arg:
+            caixa(fig, M - 14, y - 36, W - M + 14, y + 36, cor="#E6F0FA", raio=10, z=0)
+        bandeira(fig, p, M + 24, y, h=30)
+        texto(fig, M + 62, y - 10, PAISES[p], 26, peso="bold", va="center_baseline")
+        texto(fig, M + 62, y + 20, f"{n} título{'s' if n > 1 else ''}", 18, cor=TEXTO_2, va="center_baseline")
+        texto(fig, 330, y, f"último: {clube}, {ult}", 20, cor=TEXTO_2, va="center_baseline")
+        if seca:
+            larg = (xmax - xb) * seca / 38
+            caixa(fig, xb, y - 18, xb + larg, y + 18, cor=AZUL_AR if arg else TEXTO, raio=6, z=2)
+            texto(fig, xb + larg + 14, y, str(seca), 30, peso="bold", cor=AZUL_AR if arg else TEXTO, va="center_baseline")
+        else:
+            pill(fig, xb + 120, y, "campeão em 2026", VERDE_ESCURO, w=240)
+    return salvar(fig, "08_secas_por_pais.png")
+
+
+# ------------------------------------------------------------------ 09
+def a09():
+    fig = novo()
+    moldura(fig, [("8 seguidas: ", TEXTO), ("o dobro", ROXO), (" do recorde argentino", TEXTO)],
+            "Maior sequência de títulos seguidos da Libertadores, por país",
+            fonte=FONTE)
+    seq = [("BRA", 8, "2019 a 2026"), ("ARG", 4, "1967 a 1970 e 1972 a 1975"), ("URU", 2, "1960 e 1961, 1987 e 1988"),
+           ("PAR", 1, ""), ("COL", 1, ""), ("CHI", 1, ""), ("ECU", 1, "")]
+    sq, gap = 84, 12
+    for i, (p, n, per) in enumerate(seq[:3]):
+        y = 290 + i * 170
+        bandeira(fig, p, M + 24, y + 30, h=30)
+        texto(fig, M + 62, y + 30, PAISES[p], 30, peso="bold", va="center_baseline")
+        texto(fig, M + 62, y + 70, per, 20, cor=TEXTO_2, va="center_baseline")
+        for j in range(n):
+            x = 520 + j * (sq + gap)
+            caixa(fig, x, y + 6, x + sq, y + 90, cor=COR[p], raio=10, z=2)
+        texto(fig, 520 + n * (sq + gap) + 10, y + 50, str(n), 60, peso="bold", cor=COR[p], va="center_baseline")
+    y = 800
+    texto(fig, M, y, "1 título seguido no máximo:", 24, peso="bold", va="center_baseline")
+    x = M + 380
+    for p, *_ in seq[3:]:
+        bandeira(fig, p, x + 22, y - 6, h=26)
+        t = texto(fig, x + 52, y, PAISES[p], 24, va="center_baseline")
+        x += 52 + largura(fig, t) + 40
+    return salvar(fig, "09_sequencias_por_pais.png")
+
+
+# ------------------------------------------------------------------ 10
+CAMPEOES_19 = [(2019, "Flamengo", "River"), (2020, "Palmeiras", "Santos"), (2021, "Palmeiras", "Flamengo"),
+               (2022, "Flamengo", "Athletico"), (2023, "Fluminense", "Boca"), (2024, "Botafogo", "Atlético-MG"),
+               (2025, "Flamengo", "Palmeiras"), (2026, "Palmeiras", "Estudiantes")]
+
+
+def a10():
+    fig = novo()
+    moldura(fig, [("Dos 8 títulos, ", TEXTO), ("6 são de Flamengo e Palmeiras", ROXO)],
+            "Campeões da Libertadores desde 2019",
+            notas=["Nas finais desde 2019, Flamengo e Palmeiras só perderam um para o outro (2021 e 2025)."],
+            fonte=FONTE)
+    bw, gap = 144, 14
+    for i, (a, camp, vice) in enumerate(CAMPEOES_19):
+        x = M + i * (bw + gap)
+        top = camp in ("Flamengo", "Palmeiras")
+        caixa(fig, x, 290, x + bw, 560, cor="#E8F8EC" if top else FUNDO_SUTIL, raio=12)
+        texto(fig, x + bw / 2, 330, str(a), 28, peso="bold", ha="center", va="center_baseline",
+              cor=VERDE_ESCURO if top else TEXTO_2)
+        imagem(fig, camp, x + bw / 2, 420, 100, maxw=100, alpha=1 if top else 0.55)
+        texto(fig, x + bw / 2, 504, camp, 18, peso="bold", ha="center", va="center_baseline", cor=TEXTO if top else TEXTO_2)
+        texto(fig, x + bw / 2, 534, f"x {vice}", 16, ha="center", va="center_baseline", cor=TEXTO_2)
+    blocos = [("3", "títulos do Flamengo", "2019, 2022 e 2025", "Flamengo"),
+              ("3", "títulos do Palmeiras", "2020, 2021 e 2026", "Palmeiras"),
+              ("2", "de outros brasileiros", "Fluminense 2023 e Botafogo 2024", None)]
+    cw = (W - 2 * M - 2 * 24) / 3
+    for k, (num, l1, l2, esc) in enumerate(blocos):
+        x0 = M + k * (cw + 24)
+        caixa(fig, x0, 600, x0 + cw, 870, cor="white", borda=LINHA, lw=2)
+        texto(fig, x0 + 30, 620, num, 96, peso="bold", cor=VERDE_ESCURO if esc else TEXTO_2)
+        if esc:
+            imagem(fig, esc, x0 + cw - 70, 680, 80, maxw=80)
+        texto(fig, x0 + 30, 790, l1, 26, peso="bold")
+        texto(fig, x0 + 30, 828, l2, 20, cor=TEXTO_2)
+    return salvar(fig, "10_flamengo_palmeiras.png")
+
+
+# ------------------------------------------------------------------ 11
+ABEL = [(2020, "Campeão", "x Santos, no Maracanã"), (2021, "Campeão", "x Flamengo, em Montevidéu"),
+        (2022, "Semifinal", "eliminado pelo Athletico"), (2023, "Semifinal", "eliminado pelo Boca, nos pênaltis"),
+        (2024, "Oitavas", "eliminado pelo Botafogo"), (2025, "Vice", "perdeu a final para o Flamengo"),
+        (2026, "Campeão", "x Estudiantes, em Montevidéu")]
+
+
+def a11():
+    fig = novo()
+    imagem(fig, "Abel", M + 50, M + 62, 128, maxw=110)
+    moldura_sem_logo(fig, [("Abel: 3 títulos, 4 finais e ", TEXTO), ("6 semis em 7 anos", ROXO)],
+            "Campanhas do Palmeiras na Libertadores com Abel Ferreira",
+            notas=["Abel chegou em novembro de 2020 e comandou o time a partir das oitavas daquela edição.",
+                   "Com 3 títulos, iguala Osvaldo Zubeldía; só Carlos Bianchi tem mais (4)."],
+            fonte=FONTE, dx=130, limite=W - 2 * M - 130 - 110)
+    imagem(fig, "Palmeiras", W - M - 48, M + 56, 96, maxw=96)
+    cor_fase = {"Campeão": VERDE_ESCURO, "Vice": TEXTO, "Semifinal": "#7A7A7A", "Oitavas": CINZA}
+    for i, (a, fase, det) in enumerate(ABEL):
+        y = 296 + i * 84
+        if i:
+            linha(fig, [M, W - M], [y - 42, y - 42], cor=LINHA, lw=1.5)
+        texto(fig, M, y, str(a), 30, peso="bold", cor=VERDE_ESCURO if fase == "Campeão" else TEXTO, va="center_baseline")
+        pill(fig, M + 230, y - 10 + 12, fase, cor_fase[fase], cor_txt="white" if fase != "Oitavas" else TEXTO, w=170)
+        texto(fig, M + 350, y, det, 24, cor=TEXTO_2, va="center_baseline")
+        if fase == "Campeão":
+            imagem(fig, "Palmeiras", W - M - 30, y - 9, 46, maxw=46)
+    return salvar(fig, "11_abel_campanhas.png")
+
+
+# ------------------------------------------------------------------ 12
+def a12():
+    fig = novo()
+    moldura_sem_logo(fig, [("O Palmeiras lidera ", TEXTO), ("5 de 6 rankings", ROXO)],
+            "Palmeiras na história da Libertadores, entre os clubes brasileiros",
+            notas=["Dados até 28/11/2026, incluindo fases preliminares. Em títulos, divide a liderança com o Flamengo."],
+            fonte="Fonte: oGol (bate com Julio Cesar Cardoso, @SheeDJulio) e Conmebol.")
+    imagem(fig, "Palmeiras", W - M - 48, M + 56, 96, maxw=96)
+    cards = [("4", "títulos", "1999, 2020, 2021 e 2026", "empata com o Flamengo"),
+             ("8", "finais", "4 títulos e 4 vices", "recorde brasileiro"),
+             ("26", "participações", "de 1961 a 2026", "1º entre brasileiros"),
+             ("153", "vitórias", "37 a mais que o 2º", "1º entre brasileiros"),
+             ("512", "pontos", "em 268 jogos, 3 por vitória", "1º entre brasileiros"),
+             ("516", "gols", "saldo de +253", "1º entre brasileiros")]
+    gap = 24; cw = (W - 2 * M - 2 * gap) / 3; ch = 290
+    for k, (num, l1, l2, tag) in enumerate(cards):
+        r, c = divmod(k, 3)
+        x0 = M + c * (cw + gap); y0 = 270 + r * (ch + 22)
+        caixa(fig, x0, y0, x0 + cw, y0 + ch, cor=FUNDO_SUTIL)
+        texto(fig, x0 + 30, y0 + 20, num, 96, peso="bold", cor=VERDE_ESCURO if k else TEXTO)
+        texto(fig, x0 + 30, y0 + 150, l1, 28, peso="bold")
+        texto(fig, x0 + 30, y0 + 190, l2, 20, cor=TEXTO_2)
+        pill(fig, x0 + 30 + 120, y0 + 248, tag, VERDE_ESCURO if k else TEXTO, px=17, w=240)
+    return salvar(fig, "12_palmeiras_recordes.png")
+
+
+# ------------------------------------------------------------------ 13
+from matamatas import MM
+
+NOTA_MM = ["Mata-mata: ida e volta, jogo único ou desempate, com preliminares e finais; sem as semifinais",
+           "em grupo de 1966 a 1987. Contagem confere com a da Placar (Brasil 44 x 41 até set/2025)."]
+FONTE_MM = "Fonte: Wikipedia e RSSSF, edição por edição."
+
+
+def a13():
+    fig = novo()
+    moldura(fig, [("Nos mata-matas, de 11 atrás ", TEXTO), ("a 6 na frente", ROXO)],
+            "Saldo acumulado de mata-matas entre clubes do Brasil e da Argentina na Libertadores",
+            notas=NOTA_MM, fonte=FONTE_MM)
+    b = fig._base
+    saldo = []; s = 0
+    for m in MM:
+        s += 1 if m[4] == "BR" else -1; saldo.append(s)
+    n = len(MM)
+    x0, x1, y0, y1 = 150, 1020, 300, 860
+    vmin, vmax = -12, 8
+    X = lambda i: x0 + i * (x1 - x0) / n
+    Y = lambda v: y0 + (vmax - v) * (y1 - y0) / (vmax - vmin)
+    # faixas
+    caixa(fig, x0, Y(vmax), x1, Y(0), cor="#E8F8EC", raio=0, z=0)
+    caixa(fig, x0, Y(0), x1, Y(vmin), cor=FUNDO_SUTIL, raio=0, z=0)
+    texto(fig, x0 + 14, Y(vmax) + 12, "Brasil na frente", 18, peso="bold", cor=VERDE_ESCURO)
+    texto(fig, x0 + 14, Y(vmin) - 12, "Argentina na frente", 18, peso="bold", cor=AZUL_AR, va="bottom")
+    for v in range(-10, 9, 5):
+        linha(fig, [x0, x1], [Y(v), Y(v)], cor=LINHA if v else CINZA, lw=1 if v else 2, z=0.5)
+        texto(fig, x0 - 14, Y(v), f"{abs(v)}" if v else "0", 18, cor=TEXTO_2, ha="right", va="center_baseline")
+    # anos no eixo
+    for alvo in (1960, 1988, 2000, 2010, 2020):
+        i = next(k for k, m in enumerate(MM) if m[0] >= alvo)
+        texto(fig, X(i), y1 + 14, str(MM[i][0]), 18, cor=TEXTO_2, ha="center")
+        linha(fig, [X(i), X(i)], [y1, y1 + 8], cor=CINZA, lw=1.5)
+    # linha em degraus
+    prev = 0
+    for i, v in enumerate(saldo):
+        cor = VERDE_ESCURO if v > 0 else (AZUL_AR if v < 0 else "#8A8A8A")
+        b.plot([X(i), X(i)], [Y(prev), Y(v)], color=cor, lw=3.5, zorder=4, solid_capstyle="butt")
+        b.plot([X(i), X(i + 1)], [Y(v), Y(v)], color=cor, lw=3.5, zorder=4, solid_capstyle="butt")
+        prev = v
+    def marca(i, txt, dx, dy, ha, cor=TEXTO, esc=None):
+        b.add_patch(Circle((X(i + 0.5), Y(saldo[i])), 8, fc="white", ec=cor, lw=3, zorder=7))
+        t = texto(fig, X(i + 0.5) + dx, Y(saldo[i]) + dy, txt, 19, peso="bold", cor=cor, ha=ha, va="center_baseline",
+                  linespacing=1.2)
+        t.set_bbox(dict(fc="white", ec="none", pad=2)); t.set_zorder(9)
+    i63 = next(k for k, m in enumerate(MM) if m[0] == 1963)
+    ipico = saldo.index(min(saldo))
+    ivir = next(k for k in range(ipico, n) if saldo[k] > 0)
+    marca(i63, "1963: Brasil 2 x 1", 6, -36, "left", cor=VERDE_ESCURO)
+    marca(ipico, "2020: Argentina 38 x 27,\na maior vantagem", 18, 6, "left", cor=AZUL_AR)
+    marca(ivir, "2024: Brasil passa, 41 x 40", -14, -40, "right", cor=VERDE_ESCURO)
+    imagem(fig, "Atlético-MG", X(ivir + 0.5), Y(saldo[ivir]) + 40, 40, maxw=40)
+    # painel direito
+    br = sum(m[4] == "BR" for m in MM); ar = n - br
+    xp = 1070
+    caixa(fig, xp, 300, W - M, 860, cor="white", borda=LINHA, lw=2)
+    texto(fig, (xp + W - M) / 2, 340, f"{n} mata-matas", 22, peso="bold", cor=TEXTO_2, ha="center")
+    for k, (p, v) in enumerate((("BRA", br), ("ARG", ar))):
+        yy = 392 + k * 136
+        bandeira(fig, p, xp + 46, yy, h=26)
+        texto(fig, xp + 78, yy, NOME[p], 20, peso="bold", va="center_baseline")
+        texto(fig, xp + 24, yy + 58, str(v), 52, peso="bold", cor=COR[p], va="center_baseline")
+    antes = [m for m in MM if m[0] < 2019 or (m[0] == 2019 and m[1] != "Final")]
+    bb = sum(m[4] == "BR" for m in MM[len(antes):]); aa = n - len(antes) - bb
+    linha(fig, [xp + 24, W - M - 24], [650, 650], cor=LINHA)
+    texto(fig, xp + 24, 676, "Desde a final de 2019", 18, cor=TEXTO_2)
+    texto(fig, xp + 24, 708, f"{bb} x {aa}", 44, peso="bold", cor=VERDE_ESCURO)
+    texto(fig, xp + 24, 772, "Até a final de 2019", 18, cor=TEXTO_2)
+    texto(fig, xp + 24, 800, f"{len(antes) - sum(m[4]=='AR' for m in antes)} x {sum(m[4]=='AR' for m in antes)}", 30, peso="bold", cor=AZUL_AR)
+    return salvar(fig, "13_mata_matas_br_x_ar.png")
+
+
+# ------------------------------------------------------------------ 14
+FASE_CURTA = {"Oitavas": "Oitavas", "Quartas": "Quartas", "Semifinal": "Semi", "Final": "Final", "Preliminar": "Prelim."}
+
+
+def a14():
+    saldo = []; s = 0
+    for m in MM:
+        s += 1 if m[4] == "BR" else -1; saldo.append(s)
+    ipico = saldo.index(min(saldo))
+    lista = MM[ipico + 1:]
+    br = sum(m[4] == "BR" for m in lista); ar = len(lista) - br
+    fig = novo()
+    moldura(fig, [("Depois da pior fase, ", TEXTO), (f"{br} x {ar}", ROXO), (" para o Brasil", TEXTO)],
+            "Mata-matas Brasil x Argentina na Libertadores, das semifinais de 2020 à final de 2026",
+            notas=["Até as oitavas de 2020, a Argentina vencia o histórico por 38 x 27, a maior vantagem de todas.",
+                   "Em negrito, quem passou."],
+            fonte=FONTE_MM)
+    por_col = (len(lista) + 1) // 2
+    step = 46
+    for k, m in enumerate(lista):
+        c, r = divmod(k, por_col)
+        x0 = M + c * 636; y = 290 + r * step
+        ano, fase, cb, ca, venc, _ = m
+        caixa(fig, x0 - 10, y - 20, x0 + 612, y + 20, cor="#E8F8EC" if venc == "BR" else FUNDO_SUTIL, raio=8, z=0)
+        texto(fig, x0, y, f"{ano}", 19, peso="bold", va="center_baseline", cor=VERDE_ESCURO if venc == "BR" else AZUL_AR)
+        texto(fig, x0 + 56, y, FASE_CURTA.get(fase, fase), 16, cor=TEXTO_2, va="center_baseline")
+        imagem(fig, cb, x0 + 152, y, 30, maxw=30)
+        texto(fig, x0 + 174, y, cb, 18, peso="bold" if venc == "BR" else "normal",
+              cor=TEXTO if venc == "BR" else TEXTO_2, va="center_baseline")
+        texto(fig, x0 + 362, y, "x", 16, cor=TEXTO_2, ha="center", va="center_baseline")
+        imagem(fig, ca, x0 + 392, y, 30, maxw=30)
+        nome_ar = {"Independiente Rivadavia": "Ind. Rivadavia", "Defensa y Justicia": "Defensa y Just.",
+                   "Argentinos Juniors": "Argentinos Jrs."}.get(ca, ca)
+        texto(fig, x0 + 414, y, nome_ar, 18, peso="bold" if venc == "AR" else "normal",
+              cor=AZUL_AR if venc == "AR" else TEXTO_2, va="center_baseline")
+    return salvar(fig, "14_mata_matas_desde_2020.png")
+
+
+# ------------------------------------------------------------------ 15
+FINAIS_EST = [(2010, "Internacional", "Chivas", "MEX", "5 x 3 no agregado"),
+              (2011, "Santos", "Peñarol", "URU", "2 x 1 no agregado"),
+              (2012, "Corinthians", "Boca", "ARG", "3 x 1 no agregado"),
+              (2013, "Atlético-MG", "Olimpia", "PAR", "2 x 2, 4 x 3 nos pênaltis"),
+              (2017, "Grêmio", "Lanús", "ARG", "3 x 1 no agregado"),
+              (2019, "Flamengo", "River", "ARG", "2 x 1, jogo único"),
+              (2023, "Fluminense", "Boca", "ARG", "2 x 1, na prorrogação"),
+              (2026, "Palmeiras", "Estudiantes", "ARG", "1 x 0, jogo único")]
+
+
+def a15():
+    fig = novo()
+    moldura(fig, [("Desde 2009, ", TEXTO), ("8 finais, 8 títulos", ROXO)],
+            "Finais da Libertadores entre clubes brasileiros e estrangeiros",
+            notas=["O último estrangeiro a vencer um brasileiro numa final foi o Estudiantes, sobre o Cruzeiro, em 2009.",
+                   "Entre 2010 e 2026, as outras finais com brasileiros foram entre dois clubes do Brasil."],
+            fonte="Fonte: Conmebol e RSSSF.")
+    gap = 20; cw = (W - 2 * M - 3 * gap) / 4; ch = 290
+    for k, (ano, br, est, pais, placar) in enumerate(FINAIS_EST):
+        r, c = divmod(k, 4)
+        x0 = M + c * (cw + gap); y0 = 262 + r * (ch + 20)
+        caixa(fig, x0, y0, x0 + cw, y0 + ch, cor=FUNDO_SUTIL)
+        texto(fig, x0 + 22, y0 + 20, str(ano), 30, peso="bold", cor=VERDE_ESCURO)
+        bandeira(fig, pais, x0 + cw - 40, y0 + 38, h=22)
+        xm = x0 + cw / 2
+        imagem(fig, br, xm - 70, y0 + 130, 84, maxw=84)
+        texto(fig, xm, y0 + 130, "x", 22, cor=TEXTO_2, ha="center", va="center_baseline")
+        imagem(fig, est, xm + 70, y0 + 130, 84, maxw=84, alpha=0.55)
+        texto(fig, x0 + 22, y0 + 216, br, 22, peso="bold", va="center_baseline")
+        texto(fig, x0 + 22, y0 + 244, f"x {est}", 18, cor=TEXTO_2, va="center_baseline")
+        texto(fig, x0 + 22, y0 + 272, placar, 16, cor=TEXTO_2, va="center_baseline")
+    return salvar(fig, "15_finais_desde_2009.png")
+
+
+# ------------------------------------------------------------------ 16
+# Líder brasileiro em cada recorde: fim de 2017 x hoje (após a final de 28/11/2026).
+# Fonte: oGol (todos os jogos de cada clube na Libertadores, somados até 2017 e até 28/11/2026; pontos com 2 por vitória até 1994);
+# semifinais e finais pelas campanhas (Wikipedia ES "Clubes brasileños en torneos internacionales").
+RECORDES = [
+    ("Participações", (["São Paulo"], 18), (["Palmeiras"], 26)),
+    ("Jogos", (["São Paulo"], 181), (["Palmeiras"], 268)),
+    ("Pontos", (["São Paulo"], 312), (["Palmeiras"], 512)),
+    ("Vitórias", (["São Paulo"], 90), (["Palmeiras"], 153)),
+    ("Gols marcados", (["Palmeiras"], 287), (["Palmeiras"], 516)),
+    ("Semifinais", (["São Paulo"], 10), (["Palmeiras"], 13)),
+    ("Finais", (["São Paulo"], 6), (["Palmeiras"], 8)),
+    ("Títulos", (["São Paulo", "Santos", "Grêmio"], 3), (["Flamengo", "Palmeiras"], 4)),
+]
+
+
+def a16():
+    fig = novo()
+    moldura(fig, [("Em 2017, era o São Paulo. ", TEXTO), ("Hoje, é o Palmeiras", ROXO)],
+            "O clube brasileiro que lidera cada recorde da Libertadores",
+            notas=["Pontos: vitória valendo 3 em todas as edições. Em gols, o Palmeiras já liderava em 2017 (287 x 279).",
+                   "Semifinais incluem os grupos semifinais até 1987."],
+            fonte="Fonte: oGol, jogo a jogo, até 28/11/2026; semifinais e finais: Conmebol.")
+    xa, xh, y0, step = 780, 1170, 332, 72
+    caixa(fig, xh - 170, y0 - 82, xh + 170, y0 + 7 * step + 34, cor="#F1EAF7", raio=14, z=0)
+    texto(fig, xa, y0 - 50, "ATÉ 2017", 24, peso="bold", cor=TEXTO_2, ha="center", va="center_baseline")
+    texto(fig, xh, y0 - 50, "HOJE", 24, peso="bold", cor=ROXO, ha="center", va="center_baseline")
+    for k, (rot, (ca, va), (ch, vh)) in enumerate(RECORDES):
+        y = y0 + k * step
+        if k: linha(fig, [M, xh - 170], [y - step / 2, y - step / 2], cor=LINHA, lw=1.5, z=0.5)
+        texto(fig, M, y, rot, 30, peso="bold", va="center_baseline")
+        for xc, cl, v, cor in ((xa, ca, va, TEXTO), (xh, ch, vh, ROXO)):
+            n = len(cl); e = 54 if n == 1 else 50; g = 4
+            larg = n * e + (n - 1) * g
+            x = xc - 48 - larg / 2          # escudos centrados num eixo fixo
+            for c in cl:
+                imagem(fig, c, x + e / 2, y, e, maxw=e); x += e + g
+            texto(fig, xc + 40, y, str(v), 34, peso="bold", cor=cor, va="center_baseline")
+    return salvar(fig, "16_lideres_2017_x_hoje.png")
+
+
+# ------------------------------------------------------------------ 17 e 18: todos os jogos
+import json as _json
+JOGOS = _json.load(open(os.path.join(AQUI, "jogos_br_ar.json"), encoding="utf-8"))
+for _j in JOGOS:
+    _bh = _j["pb"] == "h"
+    _j["br"] = _j["h"] if _bh else _j["v"]
+    _j["w"] = "E" if _j["gh"] == _j["gv"] else ("BR" if (_j["gh"] > _j["gv"]) == _bh else "AR")
+FONTE_JG = "Fonte: RSSSF, edição por edição (1960–2024), e Wikipedia (2025–2026)."
+
+
+def placar_jg(L):
+    b = sum(j["w"] == "BR" for j in L); a = sum(j["w"] == "AR" for j in L)
+    return b, len(L) - a - b, a
+
+
+def a17():
+    fig = novo()
+    b, e, a = placar_jg(JOGOS)
+    moldura(fig, [("Jogo a jogo, a virada foi ", TEXTO), ("na final de 2017", ROXO)],
+            f"Saldo acumulado de vitórias (brasileiras menos argentinas) nos {len(JOGOS)} jogos entre os dois países na Libertadores",
+            notas=["Inclui fases preliminares e de grupos. Jogo decidido nos pênaltis conta como empate.",
+                   "A Argentina ficou na frente de 1985 até a final de 2017; desde Grêmio 1 x 0 Lanús, o Brasil não saiu mais."],
+            fonte=FONTE_JG)
+    bx = fig._base
+    sal = []; s0 = 0
+    for j in JOGOS:
+        s0 += {"BR": 1, "AR": -1, "E": 0}[j["w"]]; sal.append(s0)
+    n = len(sal)
+    x0, x1, y0, y1 = 150, 1000, 300, 860
+    vmin, vmax = -12, 30
+    X = lambda i: x0 + i * (x1 - x0) / n
+    Y = lambda v: y0 + (vmax - v) * (y1 - y0) / (vmax - vmin)
+    caixa(fig, x0, Y(vmax), x1, Y(0), cor="#E8F8EC", raio=0, z=0)
+    caixa(fig, x0, Y(0), x1, Y(vmin), cor=FUNDO_SUTIL, raio=0, z=0)
+    texto(fig, x0 + 14, Y(vmax) + 12, "Brasil na frente", 18, peso="bold", cor=VERDE_ESCURO)
+    texto(fig, x0 + 14, Y(vmin) - 12, "Argentina na frente", 18, peso="bold", cor=AZUL_AR, va="bottom")
+    for v in range(-10, 31, 10):
+        linha(fig, [x0, x1], [Y(v), Y(v)], cor=LINHA if v else CINZA, lw=1 if v else 2, z=0.5)
+        texto(fig, x0 - 14, Y(v), f"{abs(v)}" if v else "0", 18, cor=TEXTO_2, ha="right", va="center_baseline")
+    for alvo in (1960, 1985, 2000, 2010, 2017):
+        i = next(k for k, j in enumerate(JOGOS) if j["a"] >= alvo)
+        texto(fig, X(i), y1 + 14, str(JOGOS[i]["a"]), 18, cor=TEXTO_2, ha="center")
+        linha(fig, [X(i), X(i)], [y1, y1 + 8], cor=CINZA, lw=1.5)
+    prev = 0
+    for i, v in enumerate(sal):
+        cor = VERDE_ESCURO if v > 0 else (AZUL_AR if v < 0 else "#8A8A8A")
+        bx.plot([X(i), X(i)], [Y(prev), Y(v)], color=cor, lw=3, zorder=4, solid_capstyle="butt")
+        bx.plot([X(i), X(i + 1)], [Y(v), Y(v)], color=cor, lw=3, zorder=4, solid_capstyle="butt")
+        prev = v
+    def marca(i, txt, dx, dy, ha, cor=TEXTO):
+        bx.add_patch(Circle((X(i + 0.5), Y(sal[i])), 8, fc="white", ec=cor, lw=3, zorder=7))
+        t = texto(fig, X(i + 0.5) + dx, Y(sal[i]) + dy, txt, 19, peso="bold", cor=cor, ha=ha, va="center_baseline", linespacing=1.2)
+        t.set_bbox(dict(fc="white", ec="none", pad=2)); t.set_zorder(9)
+    imin = sal.index(min(sal))
+    i17 = max(k for k, v in enumerate(sal) if v <= 0) + 1   # 1º jogo da liderança definitiva
+    marca(imin, f"2004: Argentina\n{-sal[imin]} vitórias à frente", 16, 30, "left", cor=AZUL_AR)
+    marca(i17, "nov/2017: Grêmio 1 x 0 Lanús,\no Brasil passa e não sai mais", -16, -50, "right", cor=VERDE_ESCURO)
+    marca(n - 1, f"+{sal[-1]}", -16, 34, "right", cor=VERDE_ESCURO)
+    # painel
+    xp = 1050
+    caixa(fig, xp, 300, W - M, 860, cor="white", borda=LINHA, lw=2)
+    texto(fig, (xp + W - M) / 2, 330, f"{len(JOGOS)} jogos", 22, peso="bold", cor=TEXTO_2, ha="center")
+    for k, (rot, v, cor) in enumerate((("Brasil", b, VERDE_ESCURO), ("empates", e, "#8A8A8A"), ("Argentina", a, AZUL_AR))):
+        yy = 392 + k * 70
+        if rot in ("Brasil", "Argentina"):
+            bandeira(fig, "BRA" if rot == "Brasil" else "ARG", xp + 40, yy, h=22)
+        texto(fig, xp + 66 if rot != "empates" else xp + 24, yy, rot, 19, peso="bold", va="center_baseline")
+        texto(fig, W - M - 22, yy, str(v), 40, peso="bold", cor=cor, ha="right", va="center_baseline")
+    linha(fig, [xp + 22, W - M - 22], [610, 610], cor=LINHA)
+    for k, (rot, L) in enumerate((("Até 2016", [j for j in JOGOS if j["a"] <= 2016]),
+                                  ("De 2017 a 2026", [j for j in JOGOS if j["a"] >= 2017]))):
+        bb, ee, aa = placar_jg(L)
+        yy = 640 + k * 104
+        texto(fig, xp + 24, yy, rot, 18, cor=TEXTO_2)
+        texto(fig, xp + 24, yy + 30, f"{bb} x {aa}", 36, peso="bold", cor=VERDE_ESCURO if bb > aa else AZUL_AR)
+        texto(fig, W - M - 22, yy + 44, f"{ee} emp.", 17, cor=TEXTO_2, ha="right")
+    return salvar(fig, "17_todos_os_jogos.png")
+
+
+def a18():
+    fig = novo()
+    FP = {"Flamengo", "Palmeiras"}
+    rec = [j for j in JOGOS if j["a"] >= 2019]
+    fp = [j for j in rec if j["br"] in FP]; ou = [j for j in rec if j["br"] not in FP]
+    moldura(fig, [("Contra argentinos, ", TEXTO), ("a dupla quase não perde", ROXO)],
+            "Jogos de clubes brasileiros contra argentinos na Libertadores, de 2019 a 2026",
+            notas=["Inclui fases preliminares e de grupos. Jogo decidido nos pênaltis conta como empate."],
+            fonte=FONTE_JG)
+    gap = 32; cw = (W - 2 * M - gap) / 2
+    for k, (L, rot, escs) in enumerate(((fp, "Flamengo e Palmeiras", ["Flamengo", "Palmeiras"]),
+                                        (ou, "Outros brasileiros", []))):
+        x0 = M + k * (cw + gap); x1 = x0 + cw
+        caixa(fig, x0, 262, x1, 880, cor="#E8F8EC" if k == 0 else FUNDO_SUTIL)
+        if escs:
+            for i, c in enumerate(escs):
+                imagem(fig, c, x0 + 60 + i * 72, 320, 60, maxw=60)
+            texto(fig, x0 + 32 + 2 * 72 + 8, 320, rot, 28, peso="bold", va="center_baseline")
+        else:
+            texto(fig, x0 + 32, 320, rot, 28, peso="bold", va="center_baseline")
+        b, e, a = placar_jg(L)
+        texto(fig, x0 + 32, 372, f"{len(L)} jogos", 22, cor=TEXTO_2, va="center_baseline")
+        for i, (r, v, cor) in enumerate((("vitórias", b, VERDE_ESCURO), ("empates", e, "#8A8A8A"), ("derrotas", a, TEXTO))):
+            yy = 470 + i * 110
+            texto(fig, x0 + 32, yy, str(v), 72, peso="bold", cor=cor, va="center_baseline")
+            texto(fig, x0 + 170, yy - 6, r, 26, va="center_baseline")
+            texto(fig, x0 + 170, yy + 26, f"{round(100 * v / len(L))}% dos jogos", 18, cor=TEXTO_2, va="center_baseline")
+        apr = round(100 * (3 * b + e) / (3 * len(L)))
+        texto(fig, x0 + 32, 820, "Aproveitamento", 22, cor=TEXTO_2, va="center_baseline")
+        texto(fig, x1 - 32, 820, f"{apr}%", 48, peso="bold", cor=VERDE_ESCURO if k == 0 else TEXTO, ha="right", va="center_baseline")
+    return salvar(fig, "18_dupla_contra_argentinos.png")
+
+
+# ------------------------------------------------------------------ 19: vagas x títulos (funil)
+# Fonte: es.wikipedia "Anexo:Clubes brasileños/argentinos en torneos internacionales" (campanhas por edição, 29/11/2026)
+# e en.wikipedia "YYYY Copa Libertadores" (número de participantes). Corrigidos 2 erros da lista argentina (Santos 1984, Grêmio 1998).
+FUNIL = {  # (numerador, denominador) 1988–2016 e 2017–2026
+    "BRA": [((117, 874), (81, 470)), ((105, 845), (70, 450)), ((62, 232), (38, 80)), ((33, 116), (23, 40)), ((21, 58), (14, 20)), ((12, 29), (9, 10))],
+    "ARG": [((113, 874), (65, 470)), ((104, 845), (60, 450)), ((50, 232), (26, 80)), ((27, 116), (14, 40)), ((13, 58), (6, 20)), ((9, 29), (1, 10))],
+}
+ETAPAS = ["Vagas", "Sem vaga de\ncampeão", "Quartas", "Semifinais", "Finais", "Títulos"]
+
+
+def a19():
+    fig = novo()
+    moldura(fig, [("As vagas subiram 4 pontos. ", TEXTO), ("Os títulos, 49", ROXO)],
+            "Fatia de Brasil e Argentina em cada etapa da Libertadores, de 1988 a 2016 e de 2017 a 2026",
+            notas=["Sem vaga de campeão: sem a vaga extra do último campeão da Libertadores e, desde 2017, da Sula.",
+                   "Vagas fixas de 2016 para 2017: Brasil de 5 para 7, Argentina de 5 para 6. Quartas: 8 por edição."],
+            fonte="Fonte: Wikipedia (campanhas por edição e número de participantes), 29/11/2026.")
+    gap = 40; cw = (W - 2 * M - gap) / 2
+    for k, p in enumerate(("BRA", "ARG")):
+        x0 = M + k * (cw + gap); x1 = x0 + cw
+        bandeira(fig, p, x0 + 22, 300, h=26)
+        texto(fig, x0 + 52, 300, NOME[p], 30, peso="bold", va="center_baseline")
+        xa, xb = x0 + 170, x1 - 30
+        X = lambda v: xa + (xb - xa) * v / 100
+        for v in (0, 50, 100):
+            linha(fig, [X(v), X(v)], [330, 860], cor=LINHA, lw=1, z=0.5)
+            texto(fig, X(v), 870, f"{v}%", 16, cor=TEXTO_2, ha="center")
+        cor = COR[p] if p == "BRA" else "#2F80C9"
+        for i, (et, (a, b)) in enumerate(zip(ETAPAS, FUNIL[p])):
+            y = 372 + i * 90
+            texto(fig, x0, y if "\n" not in et else y - 12, et, 24 if "\n" not in et else 19, peso="bold", va="center_baseline", linespacing=1.1)
+            va_, vb_ = 100 * a[0] / a[1], 100 * b[0] / b[1]
+            linha(fig, [X(va_), X(vb_)], [y - 8, y - 8], cor=CINZA, lw=6, z=2)
+            fig._base.add_patch(Circle((X(va_), y - 8), 11, fc="white", ec="#8A8A8A", lw=3, zorder=6))
+            fig._base.add_patch(Circle((X(vb_), y - 8), 13, fc=cor, ec="white", lw=2, zorder=7))
+            sobe = vb_ >= va_
+            texto(fig, X(va_) + (-16 if sobe else 16), y - 8, f"{int(va_ + 0.5)}%", 17, cor=TEXTO_2, ha="right" if sobe else "left", va="center_baseline")
+            texto(fig, X(vb_) + (18 if sobe else -18), y - 8, f"{int(vb_ + 0.5)}%", 22, peso="bold", cor=cor, ha="left" if sobe else "right", va="center_baseline")
+            texto(fig, x0, y + (24 if "\n" not in et else 36), f"{a[0]}/{a[1]}  ·  {b[0]}/{b[1]}", 14, cor=TEXTO_2, va="center_baseline")
+    # legenda
+    lx, ly = M + 10, 248
+    fig._base.add_patch(Circle((lx, ly - 4), 9, fc="white", ec="#8A8A8A", lw=3, zorder=6))
+    texto(fig, lx + 16, ly, "até 2016 (desde 1988)", 17, cor=TEXTO_2, va="center_baseline")
+    fig._base.add_patch(Circle((lx + 250, ly - 4), 10, fc=TEXTO, ec="white", lw=2, zorder=6))
+    texto(fig, lx + 266, ly, "a partir de 2017", 17, peso="bold", va="center_baseline")
+    return salvar(fig, "19_vagas_x_titulos.png")
+
+
+# ------------------------------------------------------------------ 20, 21, 22: o Brasil sempre tem mais um
+CAMINHOS = [  # finalistas argentinos desde 2017: brasileiros eliminados, adversário da final, resultado
+    (2017, "Lanús", [], "Grêmio", "vice"),
+    (2018, "Boca", ["Cruzeiro", "Palmeiras"], "River", "vice"),
+    (2018, "River", ["Grêmio"], "Boca", "campeão"),
+    (2019, "River", ["Cruzeiro"], "Flamengo", "vice"),
+    (2023, "Boca", ["Palmeiras"], "Fluminense", "vice"),
+    (2026, "Estudiantes", ["Corinthians", "Flamengo"], "Palmeiras", "vice"),
+]
+
+
+def a20():
+    fig = novo()
+    moldura(fig, [("O argentino elimina um brasileiro. ", TEXTO), ("Aí aparece outro", ROXO)],
+            "Finalistas argentinos da Libertadores desde 2017 e os brasileiros no caminho",
+            notas=["Desde 2017, os finalistas argentinos eliminaram 7 brasileiros e perderam as 4 finais contra brasileiros.",
+                   "O único título argentino no período (River 2018) veio numa final contra o Boca."],
+            fonte="Fonte: Conmebol.")
+    texto(fig, M + 300, 262, "brasileiros eliminados", 17, peso="bold", cor=TEXTO_2)
+    texto(fig, M + 820, 262, "final", 17, peso="bold", cor=TEXTO_2)
+    for i, (a, arg, elim, fin, res) in enumerate(CAMINHOS):
+        y = 330 + i * 92
+        ok = res == "campeão"
+        caixa(fig, M - 10, y - 40, W - M + 10, y + 40, cor="#F1EAF7" if a == 2026 else FUNDO_SUTIL, raio=10, z=0)
+        texto(fig, M + 10, y, str(a), 26, peso="bold", va="center_baseline", cor=ROXO if a == 2026 else TEXTO)
+        imagem(fig, arg, M + 120, y, 52, maxw=52)
+        texto(fig, M + 156, y, arg, 21, peso="bold", va="center_baseline")
+        x = M + 320
+        if not elim:
+            texto(fig, x, y, "nenhum", 18, cor=TEXTO_2, va="center_baseline")
+        for c in elim:
+            imagem(fig, c, x, y, 50, maxw=50, alpha=0.45)
+            linha(fig, [x - 24, x + 24], [y + 24, y - 24], cor="#2F80C9", lw=4, z=8)
+            x += 74
+        bra = fin not in ("River", "Boca")
+        imagem(fig, fin, M + 840, y, 56, maxw=56)
+        texto(fig, M + 880, y, fin, 21, peso="bold" if bra else "normal", va="center_baseline", cor=TEXTO if bra else TEXTO_2)
+        pill(fig, W - M - 90, y, "campeão" if ok else "vice", "#2F80C9" if ok else CINZA,
+             cor_txt="white" if ok else TEXTO, px=17, w=150)
+    return salvar(fig, "20_argentino_elimina_um_aparece_outro.png")
+
+
+def a21():
+    fig = novo()
+    moldura(fig, [("Na semi, a Argentina compete. ", TEXTO), ("Na final, 4 x 0", ROXO)],
+            "Mata-matas entre clubes do Brasil e da Argentina nas semifinais e finais da Libertadores",
+            notas=["Antes de 2017, o argentino perdia a semifinal para o brasileiro (1 x 5) e ganhava a final (5 x 2). Inverteu."],
+            fonte="Fonte: Wikipedia e RSSSF, edição por edição.")
+    dados = [("Semifinais", (5, 1), (5, 4)), ("Finais", (2, 5), (4, 0))]
+    gap = 40; cw = (W - 2 * M - gap) / 2
+    for k, (fase, antes, depois) in enumerate(dados):
+        x0 = M + k * (cw + gap); x1 = x0 + cw
+        caixa(fig, x0, 262, x1, 880, cor=FUNDO_SUTIL)
+        texto(fig, x0 + 32, 300, fase, 36, peso="bold")
+        for j, (per, (b, a)) in enumerate((("1988 a 2016", antes), ("2017 a 2026", depois))):
+            y = 470 + j * 220
+            texto(fig, x0 + 32, y - 70, per, 22, peso="bold", cor=TEXTO_2)
+            bandeira(fig, "BRA", x0 + 58, y, h=34)
+            texto(fig, x0 + 100, y, str(b), 84, peso="bold", va="center_baseline", cor=VERDE_ESCURO if b > a else TEXTO)
+            texto(fig, x0 + cw / 2, y, "x", 34, cor=TEXTO_2, ha="center", va="center_baseline")
+            texto(fig, x1 - 100, y, str(a), 84, peso="bold", ha="right", va="center_baseline", cor="#2F80C9" if a > b else TEXTO)
+            bandeira(fig, "ARG", x1 - 58, y, h=34)
+            if j == 0:
+                linha(fig, [x0 + 32, x1 - 32], [y + 75, y + 75], cor=LINHA, lw=2)
+    return salvar(fig, "21_semi_e_final.png")
+
+
+def a22():
+    fig = novo()
+    moldura_sem_logo(fig, [("Passou por dois brasileiros. ", TEXTO), ("O terceiro era o Palmeiras", ROXO)],
+            "O caminho do Estudiantes na Libertadores 2026, contra clubes brasileiros",
+            fonte="Fonte: Conmebol.", limite=W - 2 * M - 120)
+    etapas = [("Quartas", "Corinthians", "eliminou", "1 x 1 em casa e 1 x 0 fora"), ("Semifinal", "Flamengo", "eliminou", "0 x 0, 0 x 0 e 3 x 2 nos pênaltis"),
+              ("Final", "Palmeiras", "perdeu", "1 x 0 para o Palmeiras, no Centenário")]
+    cw = (W - 2 * M - 2 * 30) / 3
+    imagem(fig, "Estudiantes", W - M - 50, M + 50, 90, maxw=90)
+    for k, (fase, c, res, det) in enumerate(etapas):
+        x0 = M + k * (cw + 30); xm = x0 + cw / 2
+        fim = res == "perdeu"
+        caixa(fig, x0, 280, x0 + cw, 860, cor="#E8F8EC" if fim else FUNDO_SUTIL)
+        texto(fig, xm, 320, fase, 30, peso="bold", ha="center")
+        imagem(fig, c, xm, 520, 200, maxw=200, alpha=1 if fim else 0.4)
+        if not fim:
+            linha(fig, [xm - 90, xm + 90], [610, 430], cor="#2F80C9", lw=10, z=8)
+        texto(fig, xm, 680, c, 30, peso="bold", ha="center")
+        pill(fig, xm, 750, "campeão" if fim else "eliminado", VERDE_ESCURO if fim else "#2F80C9", px=19, w=200)
+        texto(fig, xm, 810, det, 17, cor=TEXTO_2, ha="center")
+    return salvar(fig, "22_estudiantes_tres_brasileiros.png")
+
+
+# ------------------------------------------------------------------ 23, 24, 25 (29/11)
+JC = _json.load(open(os.path.join(AQUI, "jogos_campeao.json"), encoding="utf-8"))
+COR_PAIS = lambda p: COR.get(p, "#A6A6A6")
+BLOCOS = [(1960, 1961, "1960–61"), (1962, 1987, "1962–87"), (1988, 1999, "1988–99"), (2000, 2016, "2000–16"), (2017, 2026, "2017–26")]
+CLUBE_DE = {a: c for a, p, c, *_ in FINAIS}
+
+
+def defendia(a):
+    return a >= 1962 and CLUBE_DE[a] == CLUBE_DE[a - 1]
+
+
+def a23():
+    fig = novo()
+    moldura(fig, [("Defender o título já custou ", TEXTO), ("só 4 jogos", ROXO)],
+            "Jogos do campeão em cada edição da Libertadores, 1960 a 2026",
+            notas=["Barra vazada: campeão que defendia a taça (até 1987 entrava direto na semifinal; até 1999, nas oitavas).",
+                   "Linha tracejada: média do período. Inclui preliminares e desempates."],
+            fonte="Fonte: oGol, jogos de cada campeão na edição do título; regulamentos: Conmebol.")
+    b = fig._base
+    x0, x1, yb, yt = M + 40, W - M, 800, 330
+    n = 67; cw = (x1 - x0) / n
+    X = lambda a: x0 + (a - 1960) * cw
+    Y = lambda v: yb - v * (yb - yt) / 21
+    for k, (a0, a1, rot) in enumerate(BLOCOS):
+        L = [JC[str(a)][0] for a in range(a0, a1 + 1)]; med = sum(L) / len(L)
+        if k % 2:
+            caixa(fig, X(a0), yt - 56, X(a1 + 1), yb, cor=FUNDO_SUTIL, raio=0, z=0)
+        b.plot([X(a0) + 2, X(a1 + 1) - 2], [Y(med), Y(med)], color=ROXO, lw=2.5, ls=(0, (5, 3)), zorder=6)
+        if k:
+            texto(fig, (X(a0) + X(a1 + 1)) / 2, yt - 40, rot, 18, peso="bold", cor=ROXO, ha="center")
+            texto(fig, (X(a0) + X(a1 + 1)) / 2, yt - 16, f"média {med:.1f}".replace(".", ","), 17, cor=ROXO, ha="center")
+    for v in (0, 5, 10, 15, 20):
+        linha(fig, [x0, x1], [Y(v), Y(v)], cor=LINHA, lw=1, z=0.5)
+        texto(fig, x0 - 12, Y(v), str(v), 17, cor=TEXTO_2, ha="right", va="center_baseline")
+    for a in range(1960, 2027):
+        v = JC[str(a)][0]; p = CAMPEAO[a]; c = COR_PAIS(p)
+        if defendia(a):
+            b.add_patch(Rectangle((X(a) + cw * .14, Y(v)), cw * .72, Y(0) - Y(v), fc="white", ec=c, lw=2.2, zorder=4))
+        else:
+            b.add_patch(Rectangle((X(a) + cw * .14, Y(v)), cw * .72, Y(0) - Y(v), fc=c, ec="none", zorder=4))
+    for a in (1960, 1970, 1980, 1990, 2000, 2010, 2020):
+        texto(fig, X(a) + cw / 2, yb + 14, str(a), 17, cor=TEXTO_2, ha="center")
+    # destaques
+    t = texto(fig, X(1967) + cw / 2, Y(20) - 8, "Racing 1967: 20", 17, peso="bold", ha="center", va="bottom"); t.set_zorder(9)
+    b.plot([X(1970), X(1970)], [Y(15.2), Y(4) - 6], color=TEXTO, lw=1.5, zorder=8)
+    t = texto(fig, X(1970) - 6, Y(15.4), "Estudiantes 1969 e 1970: 4", 16, peso="bold", ha="left", va="bottom")
+    t.set_bbox(dict(fc="white", ec="none", pad=1)); t.set_zorder(9)
+    # legenda
+    lx = M + 10
+    for k, p in enumerate(("BRA", "ARG", "URU", "OUT")):
+        caixa(fig, lx + k * 160, 862, lx + k * 160 + 20, 882, cor=COR_PAIS(p), raio=3)
+        texto(fig, lx + k * 160 + 28, 872, NOME.get(p, "outros"), 17, va="center_baseline")
+    return salvar(fig, "23_jogos_do_campeao.png")
+
+
+def a24():
+    fig = novo()
+    moldura(fig, [("Direto na semifinal, o campeão repetiu ", TEXTO), ("8 vezes em 26", ROXO)],
+            "Títulos de quem defendia a taça, pela regra de entrada do campeão anterior",
+            notas=["7 dos 8 do primeiro período foram argentinos: Independiente (4), Estudiantes (2) e Boca (1).",
+                   "Antes de 1962, o campeão não tinha vaga garantida na edição seguinte."],
+            fonte="Fonte: Conmebol; jogos: oGol; regra de entrada: Wikipedia (Copa Libertadores records and statistics).")
+    cols = [((1962, 1987), "1962 a 1987", "campeão entra direto\nna semifinal"),
+            ((1988, 1999), "1988 a 1999", "campeão entra\nnas oitavas"),
+            ((2000, 2026), "2000 a 2026", "campeão joga desde\na fase de grupos")]
+    gap = 24; cw = (W - 2 * M - 2 * gap) / 3
+    for k, ((a0, a1), rot, desc) in enumerate(cols):
+        x0 = M + k * (cw + gap); x1 = x0 + cw
+        anos = list(range(a0, a1 + 1)); dd = [a for a in anos if defendia(a)]
+        caixa(fig, x0, 262, x1, 880, cor="#F1EAF7" if k == 0 else FUNDO_SUTIL)
+        texto(fig, x0 + 26, 288, rot, 28, peso="bold")
+        texto(fig, x0 + 26, 330, desc, 20, cor=TEXTO_2, linespacing=1.25)
+        texto(fig, x0 + 26, 400, f"{len(dd)}", 110, peso="bold", cor=ROXO if k == 0 else TEXTO)
+        texto(fig, x0 + 26 + (80 if len(dd) < 10 else 140), 470, f"de {len(anos)}", 34, peso="bold", cor=TEXTO_2)
+        pct = round(100 * len(dd) / len(anos))
+        texto(fig, x0 + 26, 540, f"{pct}% das edições", 20, cor=TEXTO_2)
+        for j, a in enumerate(dd):
+            r, c = divmod(j, 2)
+            xx = x0 + 26 + c * (cw - 52) / 2; yy = 600 + r * 62
+            imagem(fig, CLUBE_DE[a], xx + 22, yy + 22, 44, maxw=44)
+            texto(fig, xx + 54, yy + 8, str(a), 20, peso="bold")
+            texto(fig, xx + 54, yy + 32, f"{JC[str(a)][0]} jogos", 16, cor=TEXTO_2)
+    return salvar(fig, "24_campeao_defendendo.png")
+
+
+def a25():
+    fig = novo()
+    moldura(fig, [("O maior carrasco é argentino: ", TEXTO), ("Boca, 18", ROXO)],
+            "Clubes que mais eliminaram rivais em mata-matas Brasil x Argentina na Libertadores, 1960 a 2026",
+            notas=NOTA_MM, fonte=FONTE_MM)
+    import collections
+    ar = collections.Counter(m[3] for m in MM if m[4] == "AR").most_common(6)
+    br = collections.Counter(m[2] for m in MM if m[4] == "BR").most_common(6)
+    gap = 40; cw = (W - 2 * M - gap) / 2
+    for k, (p, L, tit) in enumerate((("ARG", ar, "Argentinos que mais eliminaram brasileiros"), ("BRA", br, "Brasileiros que mais eliminaram argentinos"))):
+        x0 = M + k * (cw + gap)
+        bandeira(fig, p, x0 + 20, 300, h=24)
+        texto(fig, x0 + 48, 300, tit, 21, peso="bold", va="center_baseline")
+        for i, (cl, v) in enumerate(L):
+            y = 370 + i * 80
+            imagem(fig, cl, x0 + 24, y, 46, maxw=46)
+            texto(fig, x0 + 58, y, cl, 21, peso="bold", va="center_baseline")
+            xb = x0 + 250; larg = (cw - 330) * v / 18
+            caixa(fig, xb, y - 18, xb + larg, y + 18, cor=COR[p] if i == 0 or v == L[0][1] else "#BDBDBD", raio=6, z=2)
+            texto(fig, xb + larg + 12, y, str(v), 28, peso="bold", cor=COR[p], va="center_baseline")
+    return salvar(fig, "25_carrascos.png")
+
+
+if __name__ == "__main__":
+    import sys
+    fs = [globals()[f"a{n}"] for n in sys.argv[1:]] or [v for k, v in sorted(globals().items()) if k[:1] == "a" and k[1:].isdigit()]
+    for f in fs:
+        print(f())
+    from estilo import FALTANDO
+    if FALTANDO:
+        print("ESCUDOS FALTANDO:", sorted(FALTANDO))
