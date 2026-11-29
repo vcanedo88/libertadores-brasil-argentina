@@ -1022,6 +1022,133 @@ def a25():
     return salvar(fig, "25_carrascos.png")
 
 
+# ------------------------------------------------------------------ 26 a 29: "não é o Brasil, é Flamengo e Palmeiras"
+SEMIS = {2019: ["Flamengo", "Grêmio", "River", "Boca"], 2020: ["Palmeiras", "Santos", "River", "Boca"],
+         2021: ["Palmeiras", "Flamengo", "Atlético-MG", "Barcelona"], 2022: ["Flamengo", "Palmeiras", "Athletico", "Vélez"],
+         2023: ["Palmeiras", "Fluminense", "Internacional", "Boca"], 2024: ["Botafogo", "Atlético-MG", "River", "Peñarol"],
+         2025: ["Flamengo", "Palmeiras", "Racing", "LDU"], 2026: ["Palmeiras", "Flamengo", "Fluminense", "Estudiantes"]}
+PAIS_CL = {"River": "ARG", "Boca": "ARG", "Vélez": "ARG", "Racing": "ARG", "Estudiantes": "ARG", "Barcelona": "ECU", "LDU": "ECU", "Peñarol": "URU"}
+FPS = {"Flamengo", "Palmeiras"}
+GRUPO_COR = {"FP": ("#EDE3F6", ROXO), "BR": ("#E3F5E9", VERDE_ESCURO), "ARG": ("#E3EEF9", AZUL_AR), "OUT": (FUNDO_SUTIL, "#8A8A8A")}
+
+
+def grupo(c):
+    return "FP" if c in FPS else PAIS_CL.get(c, "BRA") if PAIS_CL.get(c) == "ARG" else ("OUT" if c in PAIS_CL else "BR")
+
+
+def a26():
+    fig = novo()
+    moldura(fig, [("Semifinais desde 2019: ", TEXTO), ("11 de Flamengo e Palmeiras", ROXO)],
+            "As 32 vagas nas semifinais da Libertadores de 2019 a 2026",
+            notas=["Em setembro de 2025, eram 17 brasileiros em 28 vagas, 9 deles Flamengo e Palmeiras.",
+                   "Contorno: campeão. Os outros 9 brasileiros são de 7 clubes; nenhum foi mais de duas vezes."],
+            fonte="Fonte: Conmebol.")
+    x0, y0, cw, ch, gx = M + 110, 300, 140, 132, 8
+    for j, (a, L) in enumerate(SEMIS.items()):
+        x = M + j * ((W - 2 * M) / 8)
+        bw = (W - 2 * M) / 8 - 10
+        texto(fig, x + bw / 2, 270, str(a), 24, peso="bold", ha="center", va="center_baseline")
+        camp = CLUBE_DE[a]
+        for k, c in enumerate(L):
+            y = 300 + k * 128
+            fundo, cor = GRUPO_COR[grupo(c)]
+            caixa(fig, x, y, x + bw, y + 116, cor=fundo, raio=10, z=1,
+                  borda=TEXTO if c == camp else None, lw=3 if c == camp else 0)
+            imagem(fig, c, x + bw / 2, y + 50, 58, maxw=62)
+            texto(fig, x + bw / 2, y + 98, c, 14, peso="bold", cor=cor, ha="center", va="center_baseline")
+    tot = [("FP", "Flamengo e Palmeiras", 11), ("BR", "outros brasileiros", 9), ("ARG", "argentinos", 9), ("OUT", "outros", 3)]
+    x = M
+    for g, rot, n in tot:
+        fundo, cor = GRUPO_COR[g]
+        caixa(fig, x, 830, x + 26, 856, cor=cor, raio=5)
+        t = texto(fig, x + 36, 843, f"{n} {rot}", 21, peso="bold", cor=cor, va="center_baseline")
+        x += 36 + largura(fig, t) + 34
+    return salvar(fig, "26_semifinais_desde_2019.png")
+
+
+def a27():
+    fig = novo()
+    moldura(fig, [("Sem Flamengo e Palmeiras, ", TEXTO), ("Argentina 25 x 20", ROXO)],
+            "Títulos acumulados da Libertadores, 2000 a 2026, com e sem os títulos de Fla e Pal desde 2019",
+            notas=["Brasil sem Fla e Pal: tira os 6 títulos da dupla desde 2019 (sobram Fluminense 2023 e Botafogo 2024).",
+                   "Tirando todos os títulos da dupla (inclui Flamengo 1981 e Palmeiras 1999): 18 x 25."],
+            fonte=FONTE)
+    b = fig._base
+    x0, x1, y0, y1 = 170, 1080, 300, 840
+    X = lambda a: x0 + (a - 2000) * (x1 - x0) / 27
+    Y = lambda n: y1 - (n - 10) * (y1 - y0) / 17
+    for n in range(10, 28, 5):
+        linha(fig, [x0, x1], [Y(n), Y(n)], cor=LINHA, lw=1, z=0.5)
+        texto(fig, x0 - 14, Y(n), str(n), 19, cor=TEXTO_2, ha="right", va="center_baseline")
+    for a in (2000, 2005, 2010, 2015, 2019, 2026):
+        texto(fig, X(a + .5), y1 + 14, str(a), 19, cor=TEXTO_2, ha="center")
+    caixa(fig, X(2019), y0 - 10, X(2027), y1, cor="#F1EAF7", raio=0, z=0)
+    ac = dict(acumulado())
+    def serie(f):
+        xs, ys = [X(2000)], [Y(f(1999))]
+        for a in range(2000, 2027):
+            xs += [X(a), X(a)]; ys += [ys[-1], Y(f(a))]
+        xs.append(X(2027)); ys.append(ys[-1]); return xs, ys
+    sem = lambda a: ac[a]["BRA"] - sum(1 for y in range(2019, a + 1) if CLUBE_DE[y] in FPS)
+    for f, cor, lw, ls, z in ((lambda a: ac[a]["ARG"], AZUL_AR, 5, "-", 4), (lambda a: ac[a]["BRA"], VERDE_ESCURO, 6, "-", 5),
+                              (sem, VERDE_ESCURO, 4, (0, (2, 2)), 6)):
+        xs, ys = serie(f)
+        b.plot(xs, ys, color=cor, lw=lw, ls=ls, zorder=z, solid_joinstyle="miter")
+    for rot, n, cor, dy in (("Brasil", 26, VERDE_ESCURO, -16), ("Argentina", 25, AZUL_AR, 18), ("Brasil sem\nFla e Pal", 20, VERDE_ESCURO, 0)):
+        texto(fig, x1 + 22, Y(n) + dy, f"{n}", 34, peso="bold", cor=cor, va="center_baseline")
+        texto(fig, x1 + 80, Y(n) + dy, rot, 19, peso="bold", cor=cor, va="center_baseline", linespacing=1.1)
+    texto(fig, X(2019) + 10, y0 + 4, "desde 2019", 18, peso="bold", cor=ROXO)
+    return salvar(fig, "27_sem_flamengo_e_palmeiras.png")
+
+
+def a28():
+    fig = novo()
+    moldura(fig, [("Contra argentino, ", TEXTO), ("o resto do Brasil também passa", ROXO)],
+            "Mata-matas contra argentinos desde 2019: classificações x eliminações",
+            notas=["Outros em semi e final: Santos x Boca (2020), Fluminense x Boca (final de 2023) e Atlético-MG x River (2024).",
+                   "As 8 eliminações dos outros foram em preliminar, oitavas e quartas. Inclui a final de 2019."],
+            fonte=FONTE_MM)
+    linhas = [("Todos os mata-matas", (9, 3), (15, 8)), ("Só semifinal e final", (5, 2), (3, 0))]
+    gap = 40; cw = (W - 2 * M - gap) / 2
+    for k, (rot, fp, ou) in enumerate(linhas):
+        x0 = M + k * (cw + gap); x1 = x0 + cw
+        caixa(fig, x0, 270, x1, 860, cor=FUNDO_SUTIL)
+        texto(fig, x0 + 28, 296, rot, 28, peso="bold")
+        for j, (nome, (v, d), cor, escs) in enumerate((("Flamengo e Palmeiras", fp, ROXO, ["Flamengo", "Palmeiras"]),
+                                                       ("Outros brasileiros", ou, VERDE_ESCURO, []))):
+            y = 400 + j * 230
+            xx = x0 + 28
+            for e in escs:
+                imagem(fig, e, xx + 22, y + 6, 44, maxw=44); xx += 52
+            texto(fig, xx + (6 if escs else 0), y + 6, nome, 22, peso="bold", cor=cor, va="center_baseline")
+            texto(fig, x0 + 28, y + 50, f"{v} x {d}", 84, peso="bold", cor=cor)
+            texto(fig, x0 + 28, y + 160, f"passou {v}, caiu {d} · {round(100 * v / (v + d))}%", 20, cor=TEXTO_2)
+    return salvar(fig, "28_resto_do_brasil_tambem_passa.png")
+
+
+def a29():
+    fig = novo()
+    moldura(fig, [("A Argentina também teve sua dupla: ", TEXTO), ("9 em 12", ROXO)],
+            "Independiente e Estudiantes de 1964 a 1975 x Flamengo e Palmeiras de 2019 a 2026",
+            notas=["Direto na semi: defendia o título e entrou na semifinal (regra de 1962 a 1987).",
+                   "Foram 6 dos 9 títulos da dupla argentina. A brasileira começou na fase de grupos em todas as edições."],
+            fonte="Fonte: Conmebol; regra de entrada: Wikipedia (Copa Libertadores records and statistics).")
+    def faixa2(y, anos, dupla, rot, n_txt, cor_dupla):
+        texto(fig, M, y - 46, rot, 28, peso="bold", va="center_baseline")
+        texto(fig, W - M, y - 46, n_txt, 36, peso="bold", cor=cor_dupla, ha="right", va="center_baseline")
+        bw, gap = 92, 8
+        for i, a in enumerate(anos):
+            x = M + i * (bw + gap); c = CLUBE_DE[a]; ok = c in dupla
+            caixa(fig, x, y, x + bw, y + 40, cor=cor_dupla if ok else FUNDO_SUTIL, raio=8, z=2)
+            texto(fig, x + bw / 2, y + 21, str(a), 19, peso="bold", cor="white" if ok else TEXTO_2, ha="center", va="center_baseline")
+            imagem(fig, c, x + bw / 2, y + 82, 54, maxw=56, alpha=1 if ok else .35)
+            if defendia(a) and a <= 1987:
+                texto(fig, x + bw / 2, y + 124, "direto\nna semi", 15, peso="bold", cor=AZUL_AR, ha="center", linespacing=1.05)
+    faixa2(340, list(range(1964, 1976)), {"Independiente", "Estudiantes"}, "Independiente e Estudiantes, 1964–75", "9 de 12", AZUL_AR)
+    faixa2(640, list(range(2019, 2027)), FPS, "Flamengo e Palmeiras, 2019–26", "6 de 8", ROXO)
+    return salvar(fig, "29_a_dupla_argentina.png")
+
+
 if __name__ == "__main__":
     import sys
     fs = [globals()[f"a{n}"] for n in sys.argv[1:]] or [v for k, v in sorted(globals().items()) if k[:1] == "a" and k[1:].isdigit()]
