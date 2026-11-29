@@ -83,14 +83,16 @@ h2 em{font-style:normal;color:var(--roxo)}
 .flag{width:21px;height:14px;flex:none;border:1px solid #ddd;display:block}
 .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;font-size:12px;font-weight:700;color:#fff}
 .pill.BR{background:var(--br)}.pill.AR{background:var(--ar)}.pill.E{background:#9E9E9E}
-.lid{display:grid;grid-template-columns:minmax(120px,1fr) minmax(150px,220px) minmax(150px,220px);margin-top:14px}
+.lid{display:grid;grid-template-columns:minmax(120px,1fr) minmax(190px,250px) minmax(190px,250px);margin-top:14px}
 .lid>div{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--linha,#E3E3E3);min-height:58px}
 .lid .rot{font-weight:700;font-size:clamp(15px,1.6vw,19px)}
-.lid .c{justify-content:center}.lid .h{justify-content:center;background:#F1EAF7}
-.lid .c b,.lid .h b{font-size:clamp(20px,2.2vw,26px);margin-left:4px}.lid .h b{color:var(--roxo)}
+.lid .c,.lid .h{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}.lid .h{background:#F1EAF7}
+.lid .es{display:flex;justify-content:center;align-items:center;gap:6px}
+.lid .cab{display:flex!important;justify-content:center}
+.lid .c b,.lid .h b{font-size:clamp(20px,2.2vw,26px);text-align:left}.lid .h b{color:var(--roxo)}
 .lid .cab{font-weight:700;font-size:13px;letter-spacing:.06em;color:#5C5C5C;min-height:34px}.lid .h.cab{color:var(--roxo)}
-.lid .esc,.lid img{width:36px;height:36px}
-@media(max-width:600px){.lid{grid-template-columns:1fr 112px 112px}.lid>div{padding:8px 6px;gap:4px}.lid .esc,.lid img{width:26px;height:26px}}
+.lid img.esc{height:36px;width:auto;max-width:38px;object-fit:contain}
+@media(max-width:600px){.lid{grid-template-columns:minmax(0,1fr) 128px 112px}.lid>div{padding:8px 6px;gap:4px}.lid img.esc{height:22px;width:auto;max-width:24px}.lid .c,.lid .h{gap:6px}.lid .es{gap:2px}}
 .plc{text-align:center;font-weight:700;white-space:nowrap}
 .jg-kpi{display:flex;gap:22px;flex-wrap:wrap;align-items:baseline}
 .resumo b.cbr{color:var(--br)}.resumo b.car{color:var(--ar)}
@@ -124,7 +126,7 @@ h2 em{font-style:normal;color:var(--roxo)}
 .tec{display:grid;grid-template-columns:210px 60px minmax(0,1fr);gap:14px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--linha)}
 .tec.dest{background:var(--s1)}
 .tec .nm b{display:block;font-size:16px}
-.tec .nm span{font-size:12.5px;color:var(--texto2)}
+.tec .nm span{font-size:12.5px;color:var(--texto2);display:flex;align-items:center;gap:6px}
 .tec .q{font-size:34px;font-weight:700;text-align:center}
 .tec .tit{display:flex;flex-wrap:wrap;gap:6px}
 .tec .tit span{border:1px solid var(--linha);background:#fff;padding:3px 8px;font-size:13px;display:inline-flex;align-items:center;gap:6px}
@@ -566,7 +568,7 @@ function cards8(){
   compFP('fpComp');
 }
 function tecnicos(){
-  $('tecs').innerHTML = D.tecnicos.map(([n,p,t]) => `<div class="tec${p==='POR'?' dest':''}"><div class="nm"><b>${n}</b><span>${PAISES[p]}</span></div><div class="q${p==='POR'?' croxo':''}">${t.length}</div>
+  $('tecs').innerHTML = D.tecnicos.map(([n,p,t]) => `<div class="tec${p==='POR'?' dest':''}"><div class="nm"><b>${n}</b><span>${flag(p)}${PAISES[p]}</span></div><div class="q${p==='POR'?' croxo':''}">${t.length}</div>
     <div class="tit">${t.map(([a,c]) => `<span>${escudo(c)}<b>${a}</b></span>`).join('')}</div></div>`).join('');
   $('abel').innerHTML = D.abel.map(([a,f,c,d]) => `<div class="ab"><b>${a}</b><span class="fase f-${f}">${f}</span><span class="x">x</span>${escudo(c)}<span class="dt">${esc(d)}</span></div>`).join('');
 }
@@ -589,7 +591,7 @@ const LID = [['Participações',['São Paulo'],18,['Palmeiras'],26],['Jogos',['S
   ['Finais',['São Paulo'],6,['Palmeiras'],8],['Títulos',['São Paulo','Santos','Grêmio'],3,['Flamengo','Palmeiras'],4]];
 function lideres(){
   $('lideres').innerHTML = '<div class="cab"></div><div class="c cab">ATÉ 2017</div><div class="h cab">HOJE</div>' + LID.map(([r,a,va,h,vh]) =>
-    `<div class="rot">${r}</div><div class="c" title="${a.join(', ')}">${a.map(escudo).join('')}<b>${va}</b></div><div class="h" title="${h.join(', ')}">${h.map(escudo).join('')}<b>${vh}</b></div>`).join('');
+    `<div class="rot">${r}</div><div class="c" title="${a.join(', ')}"><span class="es">${a.map(n => escudo(n)).join('')}</span><b>${va}</b></div><div class="h" title="${h.join(', ')}"><span class="es">${h.map(n => escudo(n)).join('')}</span><b>${vh}</b></div>`).join('');
 }
 function rankingBR(){
   const R = RB[sRB.k], mx = R.d[0][1];
